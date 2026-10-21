@@ -22,11 +22,17 @@ My portfolio highlights my projects, technical expertise, and ongoing learning i
 Some of my projects include:
 
 - **J-Drive:** A cloud storage application integrating Telegram for file storage, with authentication, file management, and pagination.
-- **BillNest:** A business management application for generating bills and quotations, managing inventory, and tracking finances.
+- Visit: `https://j-drive.vercel.app/`
 - **URL Shortener:** A web application for shortening URLs using Node.js, Express.js, and MongoDB.
+- Visit: `https://url-shortner-seven-blush-49.vercel.app/`
+- **JILU-DB** A lightweight document-oriented database built from scratch in Java.
+- Visit: `https://github.com/choudharyjayesh668/JiluDB`
+- 
+- Freelance Work: 
+- **BillNest:** A business management application for generating bills and quotations, managing inventory, and tracking finances.
 - **Lakshmi Industries:** A product-focused website built using React, Node.js, Express, and MongoDB.
 
-Visit my portfolio to explore my projects and learn more about my work.
+Visit my portfolio to explore my projects and learn more about my work. `https://portfolio-rho-hazel-aip764oal1.vercel.app/`
 
 ## Getting Started
 
