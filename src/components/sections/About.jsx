@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
-import { 
-  GraduationCap, BookOpen, Sparkles, CheckCircle2
-} from 'lucide-react'
+import { Sparkles, CheckCircle2 } from 'lucide-react'
 import { TextScramble } from '@/components/shared/TextScramble'
-import GithubCalendarWrapper from '@/components/shared/GithubCalendarWrapper'
 
 export default function About() {
   const sectionRef = useRef(null)
   const gridRef = useRef(null)
+  const glowRef = useRef(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,24 +86,58 @@ export default function About() {
         }
       )
 
-      // GitHub calendar fade-up
-      gsap.fromTo('.github-calendar',
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.github-calendar',
-            start: 'top 75%',
-            scrub: false,
-          }
-        }
-      )
     }, sectionRef)
 
-    return () => ctx.revert()
+    const section = sectionRef.current
+    const glow = glowRef.current
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let pointerX = 0
+    let pointerY = 0
+    let hasPointerPosition = false
+    let frame = 0
+
+    const updateGlow = () => {
+      frame = 0
+      if (!hasPointerPosition || reduceMotion.matches) return
+
+      const bounds = section.getBoundingClientRect()
+      glow.style.setProperty('--glow-x', `${pointerX - bounds.left}px`)
+      glow.style.setProperty('--glow-y', `${pointerY - bounds.top}px`)
+      const pointerOverSection = pointerX >= bounds.left && pointerX <= bounds.right &&
+        pointerY >= bounds.top && pointerY <= bounds.bottom
+      glow.style.opacity = pointerOverSection ? '1' : '0'
+    }
+    const scheduleGlowUpdate = () => {
+      if (!frame && hasPointerPosition) frame = window.requestAnimationFrame(updateGlow)
+    }
+    const onPointerMove = (event) => {
+      if (event.pointerType === 'touch') {
+        hasPointerPosition = false
+        glow.style.opacity = '0'
+        return
+      }
+      if (reduceMotion.matches) return
+      if (window.getSelection()?.isCollapsed === false || event.buttons > 0) {
+        hasPointerPosition = false
+        glow.style.opacity = '0'
+        return
+      }
+
+      pointerX = event.clientX
+      pointerY = event.clientY
+      hasPointerPosition = true
+      scheduleGlowUpdate()
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    window.addEventListener('scroll', scheduleGlowUpdate, { passive: true, capture: true })
+
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('scroll', scheduleGlowUpdate, true)
+      if (frame) window.cancelAnimationFrame(frame)
+      ctx.revert()
+    }
   }, [])
 
   // Skills Categories configuration reflecting actual technical areas
@@ -165,7 +197,7 @@ export default function About() {
     },
     {
       title: 'Concepts',
-      badgeColor: 'border-[#CBA35C]/30 text-[#CBA35C] bg-[#CBA35C]/5',
+      badgeColor: 'border-[#CBA35C]/30 text-[var(--theme-accent)] bg-[#CBA35C]/5',
       skills: [
         { name: 'DSA', icon: 'https://skillicons.dev/icons?i=java' },
         { name: 'OOP', icon: 'https://skillicons.dev/icons?i=java' },
@@ -206,72 +238,87 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative min-h-screen py-28 px-6 md:px-12 bg-[#090909] overflow-hidden"
+      className="relative min-h-screen py-28 px-6 md:px-12 bg-[var(--theme-background)] overflow-hidden"
     >
       {/* Dot grid pattern background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div
           ref={gridRef}
-          className="absolute inset-0 opacity-[0.04]"
+          className="absolute inset-0 opacity-[0.07] [mask-image:linear-gradient(to_bottom,#000_0%,#000_68%,transparent_100%)]"
           style={{
             backgroundImage: `radial-gradient(circle, #333333 1px, transparent 1px)`,
             backgroundSize: '36px 36px',
           }}
         />
       </div>
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] opacity-0 transition-opacity duration-300"
+        style={{
+          background: 'radial-gradient(520px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(203, 163, 92, 0.24), transparent 72%), radial-gradient(220px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(203, 163, 92, 0.2), transparent 75%)',
+          mixBlendMode: 'screen',
+        }}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-20">
           <div>
-            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-[.2em] text-[#CBA35C] mb-3 block">
+            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-[.2em] text-[var(--theme-accent)] mb-3 block">
               <TextScramble text="002 / Overview" />
             </span>
-            <h2 className="about-heading font-['var(--font-cormorant)'] text-[clamp(36px,6vw,64px)] font-bold leading-[1.1] tracking-tight text-[#F5F5F5]">
+            <h2 className="about-heading font-['var(--font-cormorant)'] text-[clamp(36px,6vw,64px)] font-bold leading-[1.1] tracking-tight text-[var(--theme-text)]">
               About Me
             </h2>
           </div>
-          <p className="mt-4 md:mt-0 font-['var(--font-dm-mono)'] text-xs text-[#9B9B9B] max-w-xs leading-relaxed">
-            Crafting efficient backend services, robust database architectures, and intuitive web experiences.
+          <p className="mt-4 md:mt-0 font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)] max-w-xs leading-relaxed">
+            Interested in backend engineering, Java, and full-stack development.
           </p>
         </div>
 
         {/* Bio Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
           <div className="lg:col-span-8 space-y-6">
-            <p className="bio-paragraph font-['var(--font-inter)'] text-lg md:text-xl font-light text-[#F5F5F5] leading-relaxed">
-              Hello! I'm <span className="text-[#CBA35C] font-normal">Jayesh Choudhary</span>, a software developer focused on building scalable, reliable, and secure web applications with <span className="text-[#F5F5F5] font-medium">Java</span> and the <span className="text-[#F5F5F5] font-medium">MERN Stack</span> (MongoDB, Express.js, React.js, Node.js).
+            <p className="bio-paragraph font-['var(--font-inter)'] text-lg md:text-xl font-light text-[var(--theme-text)] leading-relaxed">
+              I’m <span className="text-[var(--theme-accent)] font-normal">Jayesh Choudhary</span>, a software developer interested in backend engineering, <span className="text-[var(--theme-text)] font-medium">Java</span>, and full-stack development.
             </p>
-            <p className="bio-paragraph font-['var(--font-inter)'] text-base text-[#9B9B9B] leading-relaxed">
-              My engineering philosophy revolves around writing clean, modular code and understanding systems from first principles. Whether designing document-oriented architectures like <span className="text-[#CBA35C]">JiluDB</span> from scratch in Java or deploying production-ready platforms like <span className="text-[#CBA35C]">Telegram Drive</span> and <span className="text-[#CBA35C]">BillNest</span>, I focus on performance, robust error handling, and high maintainability.
+            <p className="bio-paragraph font-['var(--font-inter)'] text-base text-[var(--theme-muted)] leading-relaxed">
+              I like building things, understanding how they work under the hood, and solving problems along the way. Most of my work involves building applications, working with APIs and databases, and exploring different areas of software engineering.
             </p>
-            <p className="bio-paragraph font-['var(--font-inter)'] text-base text-[#9B9B9B] leading-relaxed">
-              I have a solid foundation in Computer Science fundamentals—specializing in Data Structures & Algorithms, Object-Oriented Programming, MVC architecture, and database design. I enjoy turning complex business requirements into seamless, user-centric web applications.
+            <p className="bio-paragraph font-['var(--font-inter)'] text-base text-[var(--theme-muted)] leading-relaxed">
+              Outside of my own projects, I contribute to open-source software and enjoy building tools that solve practical problems. I’m currently pursuing my MCA at <span className="text-[var(--theme-accent)]">PES University</span>.
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col justify-center space-y-4 bg-gradient-to-br from-[#111111] to-[#141414] border border-[#232323] p-8 rounded-2xl relative overflow-hidden">
+          <div className="lg:col-span-4 flex flex-col justify-center space-y-4 bg-gradient-to-br from-[var(--theme-surface)] to-[var(--theme-surface-hover)] border border-[var(--theme-border)] p-8 rounded-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#CBA35C]/5 rounded-full blur-2xl pointer-events-none" />
-            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[#CBA35C] block">
+            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[var(--theme-accent)] block">
               Quick Highlights
             </span>
             <div className="space-y-3 pt-2">
               <div className="flex items-start gap-3">
-                <Sparkles className="w-4 h-4 text-[#CBA35C] shrink-0 mt-1" />
-                <span className="font-['var(--font-inter)'] text-sm text-[#F5F5F5]">
-                  Full-stack MERN & Java Developer
+                <Sparkles className="w-4 h-4 text-[var(--theme-accent)] shrink-0 mt-1" />
+                <span className="font-['var(--font-inter)'] text-sm text-[var(--theme-text)]">
+                  Backend & Full-Stack Development
                 </span>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-[#CBA35C] shrink-0 mt-1" />
-                <span className="font-['var(--font-inter)'] text-sm text-[#9B9B9B]">
-                  Production applications with live deployments
+                <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0 mt-1" />
+                <span className="font-['var(--font-inter)'] text-sm text-[var(--theme-muted)]">
+                  Java & Data Structures
                 </span>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-[#CBA35C] shrink-0 mt-1" />
-                <span className="font-['var(--font-inter)'] text-sm text-[#9B9B9B]">
-                  Strong theoretical & practical CS foundation
+                <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0 mt-1" />
+                <span className="font-['var(--font-inter)'] text-sm text-[var(--theme-muted)]">
+                  Open-source Contributions
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0 mt-1" />
+                <span className="font-['var(--font-inter)'] text-sm text-[var(--theme-muted)]">
+                  Personal Projects & Developer Tools
                 </span>
               </div>
             </div>
@@ -279,93 +326,67 @@ export default function About() {
         </div>
 
         {/* Education & Academic Background */}
-        <div className="education-card bg-gradient-to-br from-[#111111] to-[#141414] border border-[#232323] rounded-2xl p-8 md:p-10 mb-24 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-[#CBA35C]/5 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 relative z-10">
+        <div className="education-card mb-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[#CBA35C] mb-2 block">
-                [ Academic Foundation ]
+              <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[var(--theme-accent)] mb-2 block">
+                Academic Foundation
               </span>
-              <h3 className="font-['var(--font-cormorant)'] text-3xl md:text-4xl font-bold text-[#F5F5F5]">
+              <h3 className="font-['var(--font-cormorant)'] text-3xl md:text-4xl font-bold text-[var(--theme-text)]">
                 Education & Qualifications
               </h3>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 bg-[#090909] border border-[#232323] rounded-full text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B]">
-                Computer Applications
-              </span>
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-10">
             {/* Master's Degree MCA */}
-            <div className="p-6 rounded-xl bg-[#090909]/80 border border-[#232323] hover:border-[#CBA35C]/50 transition-colors flex flex-col justify-between">
+            <div className="min-h-[280px] rounded-xl border border-[var(--theme-border)]/70 bg-[var(--theme-surface)] p-8 md:min-h-[320px] md:p-10 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="p-2.5 bg-[#CBA35C]/10 border border-[#CBA35C]/30 rounded-xl text-[#CBA35C]">
-                    <GraduationCap className="w-6 h-6" />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#111111] border border-[#232323] rounded-full text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B]">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    2026 – 2028
-                  </span>
+                <div className="mb-4 font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)]">
+                  In progress · 2026 – 2028
                 </div>
-                <h4 className="font-['var(--font-cormorant)'] text-2xl font-bold text-[#F5F5F5] mb-1">
+                <h4 className="font-['var(--font-cormorant)'] text-3xl font-bold text-[var(--theme-text)] mb-2">
                   Master of Computer Applications (MCA)
                 </h4>
-                <p className="font-['var(--font-dm-mono)'] text-xs text-[#CBA35C] uppercase tracking-wider mb-2">
+                <p className="font-['var(--font-dm-mono)'] text-sm text-[var(--theme-accent)] uppercase tracking-wider mb-3">
                   PES University, Bangalore
                 </p>
-                <p className="font-['var(--font-inter)'] text-xs text-[#9B9B9B] leading-relaxed">
+                <p className="font-['var(--font-inter)'] text-sm text-[var(--theme-muted)] leading-relaxed">
                   Advanced studies in scalable software architecture, distributed systems, and computer applications.
                 </p>
               </div>
             </div>
 
             {/* Bachelor's Degree BCA */}
-            <div className="p-6 rounded-xl bg-[#090909]/80 border border-[#232323] hover:border-[#CBA35C]/50 transition-colors flex flex-col justify-between">
+            <div className="min-h-[280px] rounded-xl border border-[var(--theme-border)]/70 bg-[var(--theme-surface)] p-8 md:min-h-[320px] md:p-10 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="p-2.5 bg-[#CBA35C]/10 border border-[#CBA35C]/30 rounded-xl text-[#CBA35C]">
-                    <GraduationCap className="w-6 h-6" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#CBA35C]/10 border border-[#CBA35C]/30 rounded-full text-xs font-['var(--font-dm-mono)'] text-[#CBA35C] font-semibold">
-                      CGPA: 7.72
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#111111] border border-[#232323] rounded-full text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B]">
-                      <span className="w-2 h-2 rounded-full bg-[#CBA35C]" />
-                      2026
-                    </span>
-                  </div>
+                <div className="mb-4 font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)]">
+                  Completed · 2026 <span className="mx-2 text-[var(--theme-border)]">/</span> CGPA 7.72
                 </div>
-                <h4 className="font-['var(--font-cormorant)'] text-2xl font-bold text-[#F5F5F5] mb-1">
+                <h4 className="font-['var(--font-cormorant)'] text-3xl font-bold text-[var(--theme-text)] mb-2">
                   Bachelor of Computer Applications (BCA)
                 </h4>
-                <p className="font-['var(--font-dm-mono)'] text-xs text-[#CBA35C] uppercase tracking-wider mb-2">
+                <p className="font-['var(--font-dm-mono)'] text-sm text-[var(--theme-muted)] uppercase tracking-wider mb-3">
                   OM SAI DEGREE COLLEGE • Bangalore University
                 </p>
-                <p className="font-['var(--font-inter)'] text-xs text-[#9B9B9B] leading-relaxed">
+                <p className="font-['var(--font-inter)'] text-sm text-[var(--theme-muted)] leading-relaxed">
                   Strong foundational curriculum in software development, data structures, and database management.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-[#232323] pt-6 relative z-10">
-            <div className="flex items-center gap-2 mb-4 text-[#F5F5F5] font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider">
-              <BookOpen className="w-4 h-4 text-[#CBA35C]" />
+          <div className="border-t border-[var(--theme-border)]/60 pt-6">
+            <div className="flex items-center gap-2 mb-4 text-[var(--theme-text)] font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider">
               <span>Concepts & Relevant Coursework</span>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              {coursework.map((course) => (
+            <div className="flex flex-wrap gap-x-3 gap-y-2">
+              {coursework.map((course, index) => (
                 <span
                   key={course}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#090909] border border-[#232323] text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B] hover:text-[#F5F5F5] hover:border-[#CBA35C]/40 transition-colors"
+                  className="text-xs font-['var(--font-dm-mono)'] text-[var(--theme-muted)]"
                 >
-                  <CheckCircle2 className="w-3 h-3 text-[#CBA35C]" />
-                  {course}
+                  {course}{index < coursework.length - 1 && <span className="ml-3 text-[var(--theme-border)]">·</span>}
                 </span>
               ))}
             </div>
@@ -375,13 +396,13 @@ export default function About() {
         {/* Skills & Technologies Section */}
         <div className="mb-24">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[#CBA35C] mb-2 block">
+            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[var(--theme-accent)] mb-2 block">
               [ Tech Stack ]
             </span>
-            <h3 className="font-['var(--font-cormorant)'] text-3xl md:text-5xl font-bold text-[#F5F5F5] mb-3">
+            <h3 className="font-['var(--font-cormorant)'] text-3xl md:text-5xl font-bold text-[var(--theme-text)] mb-3">
               Skills & Technologies
             </h3>
-            <p className="font-['var(--font-inter)'] text-sm text-[#9B9B9B]">
+            <p className="font-['var(--font-inter)'] text-sm text-[var(--theme-muted)]">
               Comprehensive technical toolkit across frontend, backend, database architectures, and development workflows.
             </p>
           </div>
@@ -392,15 +413,15 @@ export default function About() {
               return (
                 <div
                   key={category.title}
-                  className={`skill-category-card bg-gradient-to-br from-[#111111] to-[#141414] border border-[#232323] rounded-xl p-5 sm:p-6 hover:border-[#CBA35C]/50 transition-all duration-300 group h-full flex flex-col justify-between ${
+                  className={`skill-category-card bg-gradient-to-br from-[var(--theme-surface)] to-[var(--theme-surface-hover)] border border-[var(--theme-border)] rounded-xl p-5 sm:p-6 hover:border-[#CBA35C]/50 transition-all duration-300 group h-full flex flex-col justify-between ${
                     isCurrentlyLearning
                       ? 'md:col-span-2 md:w-[calc(50%-0.625rem)] md:mx-auto lg:w-full lg:col-span-1 lg:col-start-2 lg:mx-0'
                       : ''
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#232323]">
-                      <h4 className="font-['var(--font-cormorant)'] text-xl font-bold text-[#F5F5F5] group-hover:text-[#CBA35C] transition-colors">
+                    <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--theme-border)]">
+                      <h4 className="font-['var(--font-cormorant)'] text-xl font-bold text-[var(--theme-text)] group-hover:text-[var(--theme-accent)] transition-colors">
                         {category.title}
                       </h4>
                       <span className={`text-[10px] uppercase font-['var(--font-dm-mono)'] px-2.5 py-0.5 rounded-full border ${category.badgeColor}`}>
@@ -412,14 +433,14 @@ export default function About() {
                       {category.skills.map((skill) => (
                         <div
                           key={skill.name}
-                          className="flex flex-col items-center justify-center py-2.5 px-2.5 rounded-lg bg-[#090909]/70 border border-[#232323] hover:border-[#CBA35C]/60 hover:bg-[#1a1a1a] transition-all duration-200"
+                          className="flex flex-col items-center justify-center py-2.5 px-2.5 rounded-lg bg-[var(--theme-background)]/70 border border-[var(--theme-border)] hover:border-[#CBA35C]/60 hover:bg-[var(--theme-surface-hover)] transition-all duration-200"
                         >
                           <img
                             src={skill.icon}
                             alt={skill.name}
                             className="w-6 h-6 mb-2 group-hover:scale-110 transition-transform"
                           />
-                          <span className="font-['var(--font-dm-mono)'] text-[11px] text-[#9B9B9B] text-center leading-tight break-words">
+                          <span className="font-['var(--font-dm-mono)'] text-[11px] text-[var(--theme-muted)] text-center leading-tight break-words">
                             {skill.name}
                           </span>
                         </div>
@@ -432,43 +453,6 @@ export default function About() {
         </div>
         </div>
 
-        {/* GitHub Contribution Calendar */}
-        <div className="github-calendar w-full max-w-4xl mx-auto">
-          <div className="text-center mb-8">
-            <span className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-widest text-[#CBA35C] mb-2 block">
-              [ Open Source & Code Activity ]
-            </span>
-            <h3 className="font-['var(--font-cormorant)'] text-3xl md:text-4xl font-bold text-[#F5F5F5] mb-2">
-              GitHub Contributions
-            </h3>
-            <p className="font-['var(--font-inter)'] text-sm text-[#9B9B9B] max-w-xl mx-auto">
-              Consistently building projects, learning new technologies, and contributing code every week.
-            </p>
-          </div>
-
-          <div className="bg-[#111111] border border-[#232323] rounded-2xl p-6 md:p-8 flex flex-col items-center">
-            <div className="w-full overflow-x-auto flex justify-center py-2">
-              <GithubCalendarWrapper
-                username="choudharyjayesh668"
-                year={new Date().getFullYear()}
-              />
-            </div>
-            <div className="mt-6 pt-4 border-t border-[#232323] w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B]">
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#CBA35C]" />
-                github.com/choudharyjayesh668
-              </span>
-              <a
-                href="https://github.com/choudharyjayesh668"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#CBA35C] hover:underline"
-              >
-                View GitHub Profile →
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )

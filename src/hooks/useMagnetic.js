@@ -9,7 +9,7 @@ export function useMagnetic() {
     const element = ref.current
     const innerElement = innerRef.current
 
-    if (!element) return
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const handleMouseMove = (e) => {
       const rect = element.getBoundingClientRect()
@@ -19,32 +19,32 @@ export function useMagnetic() {
       const deltaX = e.clientX - centerX
       const deltaY = e.clientY - centerY
       
-      // Move element with 0.4 strength
+      // Keep the magnetic response subtle so controls stay easy to target.
       gsap.to(element, {
-        x: deltaX * 0.4,
-        y: deltaY * 0.4,
-        duration: 0.3,
+        x: deltaX * 0.12,
+        y: deltaY * 0.12,
+        duration: 0.25,
         ease: 'power2.out',
       })
 
-      // Move inner text with 0.2 strength for parallax
+      // Let the label move slightly inside the button surface.
       if (innerElement) {
         gsap.to(innerElement, {
-          x: deltaX * 0.2,
-          y: deltaY * 0.2,
-          duration: 0.3,
+          x: deltaX * 0.05,
+          y: deltaY * 0.05,
+          duration: 0.25,
           ease: 'power2.out',
         })
       }
     }
 
     const handleMouseLeave = () => {
-      // Reset element position with elastic easing
+      // Return without an elastic overshoot.
       gsap.to(element, {
         x: 0,
         y: 0,
-        duration: 0.8,
-        ease: 'elastic.out(1, 0.4)',
+        duration: 0.35,
+        ease: 'power2.out',
       })
 
       // Reset inner text position
@@ -52,8 +52,8 @@ export function useMagnetic() {
         gsap.to(innerElement, {
           x: 0,
           y: 0,
-          duration: 0.8,
-          ease: 'elastic.out(1, 0.4)',
+          duration: 0.35,
+          ease: 'power2.out',
         })
       }
     }

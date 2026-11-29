@@ -1,30 +1,82 @@
-import { useState, useEffect } from 'react'
-import { GitHubCalendar } from 'react-github-calendar'
+import { useEffect, useState } from 'react'
+import ActivityHeatmap from '@/components/shared/ActivityHeatmap'
+import { getActivityDateRange, getTimeUntilNextMonth } from '@/lib/activityCalendar'
 
-export default function GithubCalendarWrapper({ username, year }) {
-  const [mounted, setMounted] = useState(false)
+export default function GithubCalendarWrapper({ username }) {
+  const [activities, setActivities] = useState(null)
+  const [total, setTotal] = useState(null)
+  const [error, setError] = useState(false)
+  const [retryKey, setRetryKey] = useState(0)
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    const controller = new AbortController()
+    const year = new Date().getUTCFullYear()
+    const { startDate, endDate } = getActivityDateRange()
 
-  if (!mounted) {
+    fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=${year}&y=${year - 1}&client=portfolio`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('Contribution data request failed')
+        return response.json()
+      })
+      .then((data) => {
+        if (!Array.isArray(data.contributions)) {
+          throw new Error('Complete contribution data is unavailable')
+        }
+        const rangeContributions = data.contributions.filter(({ date }) => date >= startDate && date <= endDate)
+        const expectedDays = (Date.parse(`${endDate}T00:00:00Z`) - Date.parse(`${startDate}T00:00:00Z`)) / (24 * 60 * 60 * 1000) + 1
+        if (rangeContributions.length !== expectedDays) throw new Error('Complete contribution data is unavailable')
+        const contributionTotal = rangeContributions.reduce((sum, day) => sum + Number(day.count), 0)
+        setActivities(rangeContributions)
+        setTotal(contributionTotal)
+        setError(false)
+      })
+      .catch((requestError) => {
+        if (requestError.name !== 'AbortError') setError(true)
+      })
+
+    const monthTimeout = window.setTimeout(() => setRetryKey((key) => key + 1), getTimeUntilNextMonth())
+    return () => {
+      controller.abort()
+      window.clearTimeout(monthTimeout)
+    }
+  }, [username, retryKey])
+
+  if (error) {
     return (
-      <div className="h-[140px] flex items-center justify-center text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B] animate-pulse">
-        Loading contributions...
+      <div role="status" className="flex min-h-[140px] w-full flex-col items-center justify-center gap-3 px-4 text-center">
+        <p className="font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)]">
+          GitHub contribution data is temporarily unavailable.
+        </p>
+        <div className="flex items-center gap-4 font-['var(--font-dm-mono)'] text-xs">
+          <button
+            type="button"
+            onClick={() => setRetryKey((key) => key + 1)}
+            className="text-[var(--theme-accent)] hover:underline"
+          >
+            Try again
+          </button>
+          <a
+            href={`https://github.com/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--theme-accent)] hover:underline"
+          >
+            View GitHub profile
+          </a>
+        </div>
       </div>
     )
   }
 
-  return (
-    <GitHubCalendar
-      username={username}
-      year={year || new Date().getFullYear()}
-      colorScheme="dark"
-      blockSize={13}
-      blockMargin={4}
-      fontSize={12}
-      showTotalCount={true}
-    />
-  )
+  if (!activities) {
+    return (
+      <div role="status" aria-live="polite" className="flex min-h-[140px] w-full items-center justify-center text-xs font-['var(--font-dm-mono)'] text-[var(--theme-muted)]">
+        Loading GitHub contributions…
+      </div>
+    )
+  }
+
+  return <ActivityHeatmap activities={activities} platform="github" activityLabel="contributions" totalCount={total} />
 }

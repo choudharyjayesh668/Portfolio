@@ -48,7 +48,7 @@ export default function EasterEgg() {
         repeatCount++
       },
       onComplete: () => {
-        gsap.set(headings, { color: '#f0ede6' })
+        gsap.set(headings, { color: 'var(--theme-text)' })
       }
     })
 
@@ -119,9 +119,9 @@ export default function EasterEgg() {
       {showToast && (
         <div
           ref={toastRef}
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[9999] px-6 py-3 bg-[#171717] border border-[#c8a97e] rounded-lg pointer-events-none"
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[9999] px-6 py-3 bg-[var(--theme-surface)] border border-[#c8a97e] rounded-lg pointer-events-none"
         >
-          <span className="font-['var(--font-dm-mono)'] text-sm text-[#f0ede6]">
+          <span className="font-['var(--font-dm-mono)'] text-sm text-[var(--theme-text)]">
             you found it :)
           </span>
         </div>

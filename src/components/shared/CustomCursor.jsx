@@ -63,7 +63,7 @@ export default function CustomCursor() {
         if (circleRef.current) {
           gsap.to(circleRef.current, {
             scale: 2.2,
-            backgroundColor: '#0a0a0a',
+            backgroundColor: 'var(--theme-scroll-track)',
             borderColor: '#c8a97e',
             duration: 0.3,
           })
@@ -90,7 +90,7 @@ export default function CustomCursor() {
         gsap.to(circleRef.current, {
           scale: 1,
           backgroundColor: 'transparent',
-          borderColor: 'rgba(240, 237, 230, 0.3)',
+          borderColor: 'rgba(23, 23, 20, 0.3)',
           duration: 0.3,
         })
       }
@@ -130,18 +130,18 @@ export default function CustomCursor() {
       {/* Small dot - follows mouse exactly */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 w-[6px] h-[6px] bg-[#f0ede6] rounded-full pointer-events-none z-[9999]"
+        className="fixed top-0 left-0 w-[6px] h-[6px] bg-[var(--theme-text)] rounded-full pointer-events-none z-[9999]"
         style={{ transform: 'translate(-50%, -50%)' }}
       />
 
       {/* Large circle - follows with smooth trailing */}
       <div
         ref={circleRef}
-        className="fixed top-0 left-0 w-[36px] h-[36px] border border-[#f0ede6]/30 rounded-full pointer-events-none z-[9998] flex items-center justify-center"
+        className="fixed top-0 left-0 w-[36px] h-[36px] border border-[var(--theme-text)]/30 rounded-full pointer-events-none z-[9998] flex items-center justify-center"
         style={{ transform: 'translate(-50%, -50%)' }}
       >
         {cursorText && (
-          <span className="font-mono text-[8px] text-[#f0ede6]">
+          <span className="font-mono text-[8px] text-[var(--theme-text)]">
             {cursorText}
           </span>
         )}

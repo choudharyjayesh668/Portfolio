@@ -30,18 +30,18 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer ref={footerRef} className="pt-16 pb-12 px-6 md:px-12 bg-[#090909] border-t border-[#232323]">
+    <footer ref={footerRef} className="pt-16 pb-12 px-6 md:px-12 bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
       <div ref={textRef} className="footer-text lg:flex hidden h-[24rem]">
         <TextHoverEffect text="JAYESH" className="w-full" />
       </div>
       <div className="footer-text lg:hidden py-6 text-center">
-        <h1 className="font-['var(--font-cormorant)'] text-5xl md:text-7xl font-bold tracking-wider text-[#F5F5F5]">
+        <h1 className="font-['var(--font-cormorant)'] text-5xl md:text-7xl font-bold tracking-wider text-[var(--theme-text)]">
           JAYESH
         </h1>
       </div>
 
-      <div className="mt-8 pt-8 border-t border-[#232323]/60 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-['var(--font-dm-mono)'] text-[#9B9B9B]">
-        <p>Designed & Developed by <span className="text-[#F5F5F5] font-medium">Jayesh Choudhary</span></p>
+      <div className="mt-8 pt-8 border-t border-[var(--theme-border)]/60 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-['var(--font-dm-mono)'] text-[var(--theme-muted)]">
+        <p>Designed & Developed by <span className="text-[var(--theme-text)] font-medium">Jayesh Choudhary</span></p>
         <p>© 2026 All Rights Reserved.</p>
       </div>
     </footer>

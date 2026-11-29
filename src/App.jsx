@@ -8,7 +8,7 @@ import CertificatePage from '@/pages/CertificatePage'
 export default function App() {
   return (
     <Router>
-      <div className="relative min-h-screen bg-[#090909] text-[#F5F5F5]">
+      <div className="relative min-h-screen bg-[var(--theme-background)] text-[var(--theme-text)]">
         <CustomCursor />
         <NoiseCanvas />
         <EasterEgg />
