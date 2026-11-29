@@ -255,9 +255,6 @@ export default function Projects() {
                             Featured Projects
                         </h2>
                     </div>
-                    <p className="mt-4 md:mt-0 font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)] max-w-xs leading-relaxed">
-                        Native utilities, climate simulation, personal storage, and database internals built across the stack.
-                    </p>
                 </div>
 
                 {/* Projects grid */}

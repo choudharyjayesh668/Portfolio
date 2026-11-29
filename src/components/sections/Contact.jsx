@@ -165,9 +165,6 @@ export default function Contact() {
               Let's Connect
             </h2>
           </div>
-          <p className="mt-4 md:mt-0 font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)] max-w-xs leading-relaxed">
-            Have a project in mind, an opportunity, or want to discuss architecture? Drop me a message.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">

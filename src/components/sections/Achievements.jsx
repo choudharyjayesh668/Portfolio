@@ -76,9 +76,6 @@ export default function Achievements() {
                             Hackathons & Community
                         </h2>
                     </div>
-                    <p className="mt-4 md:mt-0 font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)] max-w-xs leading-relaxed">
-                        Community involvement, hackathons, collaborative projects, and technical activities.
-                    </p>
                 </div>
 
                 {/* Achievements grid */}
