@@ -35,18 +35,6 @@ export default function Navbar() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Page load animation - fade in and slide down
-      gsap.fromTo(navRef.current,
-        { opacity: 0, y: -50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          delay: 0.2,
-        }
-      )
-
       // Add backdrop-blur and border on scroll
       gsap.fromTo(navRef.current,
         { backdropFilter: 'blur(0px)', borderColor: 'transparent' },
@@ -100,15 +88,17 @@ export default function Navbar() {
   }
 
   const handleSmoothScroll = (e, targetId) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+
+    const target = document.getElementById(targetId.slice(1))
+    if (!target) return
+
     e.preventDefault()
-    const target = document.querySelector(targetId)
-    if (target) {
-      const navbarHeight = navRef.current?.getBoundingClientRect().height || 0
-      const targetTop = target.getBoundingClientRect().top + window.scrollY - navbarHeight - 12
-      window.scrollTo({ top: targetTop, behavior: 'smooth' })
-    } else {
-      window.location.href = '/' + targetId
-    }
+    if (window.location.hash !== targetId) window.history.pushState(null, '', targetId)
+
+    const navbarHeight = navRef.current?.getBoundingClientRect().height || 0
+    const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navbarHeight - 12)
+    window.scrollTo(0, targetTop)
     setIsMenuOpen(false)
   }
 
