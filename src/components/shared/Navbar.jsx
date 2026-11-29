@@ -103,7 +103,9 @@ export default function Navbar() {
     e.preventDefault()
     const target = document.querySelector(targetId)
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' })
+      const navbarHeight = navRef.current?.getBoundingClientRect().height || 0
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - navbarHeight - 12
+      window.scrollTo({ top: targetTop, behavior: 'smooth' })
     } else {
       window.location.href = '/' + targetId
     }
@@ -138,14 +140,6 @@ export default function Navbar() {
           {/* Desktop nav links */}
           <div className="hidden xl:flex gap-5 items-center relative z-10">
             <a
-              href="#about"
-              onClick={(e) => handleSmoothScroll(e, '#about')}
-              aria-label="Navigate to about section"
-              className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-colors"
-            >
-              <TextScramble text="About" />
-            </a>
-            <a
               href="#coding-activity"
               onClick={(e) => handleSmoothScroll(e, '#coding-activity')}
               aria-label="Navigate to coding activity and hackathons"
@@ -154,14 +148,7 @@ export default function Navbar() {
               <TextScramble text="Hackathons & Contributions" />
             </a>
             <a href="#projects" onClick={(e) => handleSmoothScroll(e, '#projects')} aria-label="Navigate to projects section" className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-colors"><TextScramble text="Projects" /></a>
-            <a
-              href="#education"
-              onClick={(e) => handleSmoothScroll(e, '#education')}
-              aria-label="Navigate to education section"
-              className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-colors"
-            >
-              <TextScramble text="College" />
-            </a>
+            <a href="#education" onClick={(e) => handleSmoothScroll(e, '#education')} aria-label="Navigate to education section" className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-colors"><TextScramble text="Education" /></a>
             <a href="#experience" onClick={(e) => handleSmoothScroll(e, '#experience')} className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-colors"><TextScramble text="Experience" /></a>
             <a href="#contact" onClick={(e) => handleSmoothScroll(e, '#contact')} aria-label="Navigate to contact section" className="font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-colors"><TextScramble text="Contact" /></a>
             <a
@@ -205,21 +192,6 @@ export default function Navbar() {
           
           <div className="flex flex-col gap-10 text-center">
             <a
-              href="#about"
-              onClick={(e) => handleSmoothScroll(e, '#about')}
-              aria-label="Navigate to about section"
-              className="mobile-nav-link font-['var(--font-cormorant)'] text-5xl md:text-7xl text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-colors"
-              style={{
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundImage: 'linear-gradient(90deg, var(--theme-text) 50%, transparent 50%)',
-                backgroundSize: '200% 100%',
-              }}
-            >
-              About
-            </a>
-
-            <a
               href="#coding-activity"
               onClick={(e) => handleSmoothScroll(e, '#coding-activity')}
               aria-label="Navigate to coding activity and hackathons"
@@ -259,7 +231,7 @@ export default function Navbar() {
                 backgroundSize: '200% 100%',
               }}
             >
-              College
+              Education
             </a>
             <a href="#experience" onClick={(e) => handleSmoothScroll(e, '#experience')} aria-label="Navigate to experience section" className="mobile-nav-link font-['var(--font-cormorant)'] text-5xl md:text-7xl text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-colors">Experience</a>
             <a href="#contact" onClick={(e) => handleSmoothScroll(e, '#contact')} aria-label="Navigate to contact section" className="mobile-nav-link font-['var(--font-cormorant)'] text-5xl md:text-7xl text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-colors">Contact</a>

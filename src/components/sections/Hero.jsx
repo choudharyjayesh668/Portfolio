@@ -253,8 +253,8 @@ export default function Hero() {
               ))}
             </ul>
           </div>
-
         </div>
+
       </div>
     </section>
   )

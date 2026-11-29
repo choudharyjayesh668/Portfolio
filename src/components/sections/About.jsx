@@ -210,16 +210,6 @@ export default function About() {
         { name: 'Database Design', icon: 'https://skillicons.dev/icons?i=mysql' },
       ],
     },
-    {
-      title: 'Currently Learning',
-      badgeColor: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/5',
-      skills: [
-        { name: 'TypeScript', icon: 'https://skillicons.dev/icons?i=ts' },
-        { name: 'Docker', icon: 'https://skillicons.dev/icons?i=docker' },
-        { name: 'CI/CD', icon: 'https://skillicons.dev/icons?i=githubactions' },
-        { name: 'AI Integration', icon: 'https://skillicons.dev/icons?i=bots' },
-      ],
-    },
   ]
 
   const coursework = [
@@ -238,7 +228,7 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative min-h-screen py-28 px-6 md:px-12 bg-[var(--theme-background)] overflow-hidden"
+      className="relative min-h-screen scroll-mt-24 py-28 px-6 md:px-12 bg-[var(--theme-background)] overflow-hidden"
     >
       {/* Dot grid pattern background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -408,16 +398,10 @@ export default function About() {
           </div>
 
           <div className="skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SKILL_CATEGORIES.map((category, index) => {
-              const isCurrentlyLearning = index === SKILL_CATEGORIES.length - 1;
-              return (
+            {SKILL_CATEGORIES.map((category) => (
                 <div
                   key={category.title}
-                  className={`skill-category-card bg-gradient-to-br from-[var(--theme-surface)] to-[var(--theme-surface-hover)] border border-[var(--theme-border)] rounded-xl p-5 sm:p-6 hover:border-[#CBA35C]/50 transition-all duration-300 group h-full flex flex-col justify-between ${
-                    isCurrentlyLearning
-                      ? 'md:col-span-2 md:w-[calc(50%-0.625rem)] md:mx-auto lg:w-full lg:col-span-1 lg:col-start-2 lg:mx-0'
-                      : ''
-                  }`}
+                  className="skill-category-card bg-gradient-to-br from-[var(--theme-surface)] to-[var(--theme-surface-hover)] border border-[var(--theme-border)] rounded-xl p-5 sm:p-6 hover:border-[#CBA35C]/50 transition-all duration-300 group h-full flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--theme-border)]">
@@ -448,8 +432,7 @@ export default function About() {
                     </div>
                   </div>
                 </div>
-            );
-          })}
+            ))}
         </div>
         </div>
 
