@@ -8,6 +8,7 @@ const highlights = [
   'Open-source Contributions',
   'Personal Projects & Developer Tools',
 ]
+const resumeFilename = 'Jayesh Choudhary Resume.pdf'
 
 function HeroGrid() {
   const canvasRef = useRef(null)
@@ -157,6 +158,7 @@ function HeroGrid() {
 
 export default function Hero() {
   const [downloadState, setDownloadState] = useState('idle')
+  const resumePath = `${import.meta.env.BASE_URL}${encodeURIComponent(resumeFilename)}`
   const magneticProjects = useMagnetic()
   const magneticResume = useMagnetic()
   const magneticContact = useMagnetic()
@@ -166,8 +168,6 @@ export default function Hero() {
     if (downloadState === 'downloading') return
 
     setDownloadState('downloading')
-    const resumePath = `${import.meta.env.BASE_URL}Jayesh%20Resume.pdf`
-
     try {
       const response = await fetch(resumePath)
       if (!response.ok) throw new Error(`Resume download failed: ${response.status}`)
@@ -175,7 +175,7 @@ export default function Hero() {
       const blobUrl = window.URL.createObjectURL(await response.blob())
       const downloadLink = document.createElement('a')
       downloadLink.href = blobUrl
-      downloadLink.download = 'Jayesh Resume.pdf'
+      downloadLink.download = resumeFilename
       document.body.appendChild(downloadLink)
       downloadLink.click()
       downloadLink.remove()
@@ -186,7 +186,7 @@ export default function Hero() {
     } catch {
       const downloadLink = document.createElement('a')
       downloadLink.href = resumePath
-      downloadLink.download = 'Jayesh Resume.pdf'
+      downloadLink.download = resumeFilename
       downloadLink.click()
       setDownloadState('idle')
     }
@@ -221,7 +221,7 @@ export default function Hero() {
             <a ref={magneticProjects.ref} href="#projects" className="inline-flex min-h-12 items-center gap-2 bg-[#CBA35C] px-5 py-3 font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider text-[var(--theme-text)] transition-colors hover:bg-[#d6b575] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]">
               <span ref={magneticProjects.innerRef} className="inline-flex items-center gap-2">View Projects <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></span>
             </a>
-            <a ref={magneticResume.ref} href={`${import.meta.env.BASE_URL}Jayesh%20Resume.pdf`} download="Jayesh Resume.pdf" onClick={handleDownloadResume} aria-label="Download resume" className="inline-flex min-h-12 items-center gap-2 border border-[var(--theme-border)] px-5 py-3 font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider text-[var(--theme-text)] transition-colors hover:border-[#CBA35C] hover:text-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]">
+            <a ref={magneticResume.ref} href={resumePath} download={resumeFilename} onClick={handleDownloadResume} aria-label="Download resume" className="inline-flex min-h-12 items-center gap-2 border border-[var(--theme-border)] px-5 py-3 font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider text-[var(--theme-text)] transition-colors hover:border-[#CBA35C] hover:text-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]">
               <span ref={magneticResume.innerRef} className="inline-flex items-center gap-2">
                 {downloadState === 'downloading' ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : downloadState === 'downloaded' ? <Check aria-hidden="true" className="h-4 w-4" /> : <ArrowDown aria-hidden="true" className="h-4 w-4" />}
                 {downloadState === 'downloading' ? 'Preparing resume' : downloadState === 'downloaded' ? 'Resume downloaded' : 'Download Resume'}

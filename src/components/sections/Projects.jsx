@@ -8,7 +8,7 @@ import {
     DrawerTrigger,
     DrawerTitle,
 } from "@/components/ui/drawer";
-import { ArrowDownToLine, ArrowUpRight, ExternalLink, Package } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, CheckCircle2, ExternalLink, Package } from "lucide-react";
 import { TextScramble } from "@/components/shared/TextScramble";
 
 // ============================================
@@ -308,19 +308,23 @@ export default function Projects() {
                                                     </div>
                                                 </div>
 
-                                                <h3 className="font-['var(--font-cormorant)'] text-lg md:text-xl font-bold text-[var(--theme-text)] mb-1 group-hover:text-[var(--theme-accent)] transition-colors">
-                                                    {project.title}
-                                                </h3>
+                                                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-3">
+                                                    <h3 className="font-['var(--font-cormorant)'] text-lg md:text-xl font-bold text-[var(--theme-text)] group-hover:text-[var(--theme-accent)] transition-colors">
+                                                        {project.title}
+                                                    </h3>
+                                                    {project.downloads && (
+                                                        <span
+                                                            title="Total npm downloads"
+                                                            className="inline-flex shrink-0 items-center gap-2 font-['var(--font-dm-mono)'] text-base font-semibold tabular-nums text-[var(--theme-muted)]"
+                                                        >
+                                                            <ArrowDownToLine aria-hidden="true" className="h-6 w-6 text-[var(--theme-accent)]" />
+                                                            {quickQuitDownloads === null ? "Unavailable" : `${formatDownloads(quickQuitDownloads)} downloads`}
+                                                        </span>
+                                                    )}
+                                                </div>
                                                 <p className="font-['var(--font-inter)'] text-xs text-[var(--theme-muted)] leading-5 mb-1.5">
                                                     {project.description}
                                                 </p>
-                                                {project.downloads && (
-                                                    <div className="mb-3 inline-flex items-center gap-1.5 font-['var(--font-dm-mono)'] text-[10px] text-[var(--theme-muted)]">
-                                                        <ArrowDownToLine aria-hidden="true" className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
-                                                        <span>Total npm Downloads</span>
-                                                        <span className="text-[var(--theme-text)]">{quickQuitDownloads === null ? "Unavailable" : formatDownloads(quickQuitDownloads)}</span>
-                                                    </div>
-                                                )}
                                             </div>
 
                                             <div>
@@ -396,7 +400,7 @@ export default function Projects() {
                                                                     key={feature}
                                                                     className="flex items-center gap-2 text-xs font-['var(--font-inter)'] text-[var(--theme-muted)]"
                                                                 >
-                                                                    <CheckCircle className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
+                                                                    <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
                                                                     <span>{feature}</span>
                                                                 </li>
                                                             ),
