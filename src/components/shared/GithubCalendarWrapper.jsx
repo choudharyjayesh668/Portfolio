@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import ActivityHeatmap from '@/components/shared/ActivityHeatmap'
-import { getActivityDateRange, getTimeUntilNextMonth } from '@/lib/activityCalendar'
+import { getActivityDateRange, getTimeUntilNextDay } from '@/lib/activityCalendar'
 
 export default function GithubCalendarWrapper({ username }) {
   const [activities, setActivities] = useState(null)
@@ -10,8 +10,9 @@ export default function GithubCalendarWrapper({ username }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    const year = new Date().getUTCFullYear()
-    const { startDate, endDate } = getActivityDateRange()
+    const now = new Date()
+    const year = now.getUTCFullYear()
+    const { startDate, endDate } = getActivityDateRange(now)
 
     fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=${year}&y=${year - 1}&client=portfolio`, {
       signal: controller.signal,
@@ -36,10 +37,10 @@ export default function GithubCalendarWrapper({ username }) {
         if (requestError.name !== 'AbortError') setError(true)
       })
 
-    const monthTimeout = window.setTimeout(() => setRetryKey((key) => key + 1), getTimeUntilNextMonth())
+    const dayTimeout = window.setTimeout(() => setRetryKey((key) => key + 1), getTimeUntilNextDay(now))
     return () => {
       controller.abort()
-      window.clearTimeout(monthTimeout)
+      window.clearTimeout(dayTimeout)
     }
   }, [username, retryKey])
 

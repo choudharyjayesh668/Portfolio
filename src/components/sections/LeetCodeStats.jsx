@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import ActivityHeatmap from '@/components/shared/ActivityHeatmap'
 import { fetchLeetCodeStats, getCachedLeetCodeStats, LEETCODE_CACHE_TTL } from '@/lib/leetcodeStats'
-import { getActivityDateRange, getTimeUntilNextMonth } from '@/lib/activityCalendar'
+import { getActivityDateRange, getTimeUntilNextDay } from '@/lib/activityCalendar'
 
 const PROFILE_URL = 'https://leetcode.com/u/Jayeshchoudhary9503/'
 
@@ -50,7 +50,7 @@ export default function LeetCodeStats() {
     const refreshDelay = cached?.fresh ? LEETCODE_CACHE_TTL - (Date.now() - cached.fetchedAt) : LEETCODE_CACHE_TTL
     const timeout = window.setTimeout(
       () => setRetryKey((key) => key + 1),
-      Math.max(Math.min(refreshDelay, getTimeUntilNextMonth()), 1000),
+      Math.min(Math.max(refreshDelay, 1000), getTimeUntilNextDay()),
     )
 
     return () => {

@@ -5,12 +5,12 @@ export function getActivityDateRange(now = new Date()) {
   const month = now.getUTCMonth()
   return {
     startDate: new Date(Date.UTC(year, month - 11, 1)).toISOString().slice(0, 10),
-    endDate: new Date(Date.UTC(year, month + 1, 0)).toISOString().slice(0, 10),
+    endDate: now.toISOString().slice(0, 10),
   }
 }
 
-export function getTimeUntilNextMonth(now = new Date()) {
-  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1) - now.getTime() + 50
+export function getTimeUntilNextDay(now = new Date()) {
+  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime() + 50
 }
 
 export function buildCalendarColumns(activities, range = getActivityDateRange()) {

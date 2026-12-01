@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { buildCalendarColumns, getActivityDateRange, getTimeUntilNextMonth } from '@/lib/activityCalendar'
+import { buildCalendarColumns, getActivityDateRange, getTimeUntilNextDay } from '@/lib/activityCalendar'
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const LABEL_COLUMN_WIDTH = 28
@@ -7,12 +7,12 @@ const COLUMN_GAP = 8
 
 const palettes = {
   github: {
-    light: ['#e5e7eb', '#a8e6b0', '#58c86a', '#238e45', '#0d5b2a'],
-    dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
+    light: ['#e5e7eb', '#308640', '#1d6c35', '#125426', '#093817'],
+    dark: ['#161b22', '#86efac', '#4ade80', '#2ea043', '#238636'],
   },
   leetcode: {
-    light: ['#e5e7eb', '#ddd6fe', '#a78bfa', '#7c3aed', '#4c1d95'],
-    dark: ['#161b22', '#2e1065', '#5b21b6', '#8b5cf6', '#c4b5fd'],
+    light: ['#e5e7eb', '#8b5cf6', '#7136d5', '#5823ae', '#391472'],
+    dark: ['#161b22', '#ddd6fe', '#b49aff', '#9c75ff', '#8b5cf6'],
   },
 }
 
@@ -24,7 +24,7 @@ const dateText = (date) => new Date(`${date}T12:00:00`).toLocaleDateString(
 export default function ActivityHeatmap({ activities, platform, activityLabel, totalCount }) {
   const [colorScheme, setColorScheme] = useState('light')
   const [containerWidth, setContainerWidth] = useState(0)
-  const [calendarMonth, setCalendarMonth] = useState(() => new Date().toISOString().slice(0, 7))
+  const [dateRange, setDateRange] = useState(() => getActivityDateRange())
   const containerRef = useRef(null)
 
   useEffect(() => {
@@ -37,12 +37,14 @@ export default function ActivityHeatmap({ activities, platform, activityLabel, t
     return () => observer.disconnect()
   }, [])
 
-  const dateRange = useMemo(() => getActivityDateRange(), [calendarMonth])
   const calendar = useMemo(() => buildCalendarColumns(activities, dateRange), [activities, dateRange])
 
   const label = activityLabel.toLowerCase()
   const colors = palettes[platform][colorScheme]
   const total = totalCount ?? activities.reduce((sum, activity) => sum + activity.count, 0)
+  const cellShadow = colorScheme === 'light'
+    ? 'inset 0 0 0 1px rgba(0, 0, 0, 0.08)'
+    : 'inset 0 0 0 1px rgba(255, 255, 255, 0.04)'
   const blockGap = containerWidth >= 768 ? 3 : 2
   const blockSize = calendar.weeks.length && containerWidth
     ? Math.max(6, Math.min(15, Math.floor((containerWidth - LABEL_COLUMN_WIDTH - COLUMN_GAP - ((calendar.weeks.length - 1) * blockGap)) / calendar.weeks.length)))
@@ -61,12 +63,9 @@ export default function ActivityHeatmap({ activities, platform, activityLabel, t
   }, [])
 
   useEffect(() => {
-    const timeout = window.setTimeout(
-      () => setCalendarMonth(new Date().toISOString().slice(0, 7)),
-      getTimeUntilNextMonth(),
-    )
+    const timeout = window.setTimeout(() => setDateRange(getActivityDateRange()), getTimeUntilNextDay())
     return () => window.clearTimeout(timeout)
-  }, [calendarMonth])
+  }, [dateRange])
 
   return (
     <div ref={containerRef} className="flex w-full min-w-0 flex-col gap-3">
@@ -102,6 +101,7 @@ export default function ActivityHeatmap({ activities, platform, activityLabel, t
                 {week.map((activity, weekdayIndex) => {
                   if (!activity) return <span key={weekdayIndex} aria-hidden="true" style={{ width: blockSize, height: blockSize }} />
                   const tooltip = `${activity.count} ${label} on ${dateText(activity.date)}`
+                  const level = activity.count <= 1 ? activity.count : Math.max(2, activity.level)
                   return (
                     <span
                       key={activity.date}
@@ -113,10 +113,8 @@ export default function ActivityHeatmap({ activities, platform, activityLabel, t
                         display: 'block',
                         width: blockSize,
                         height: blockSize,
-                        backgroundColor: colors[activity.level] || colors[0],
-                        boxShadow: colorScheme === 'light'
-                          ? 'inset 0 0 0 1px rgba(0, 0, 0, 0.08)'
-                          : 'inset 0 0 0 1px rgba(255, 255, 255, 0.04)',
+                        backgroundColor: colors[level] || colors[0],
+                        boxShadow: cellShadow,
                       }}
                     />
                   )
