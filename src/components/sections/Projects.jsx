@@ -8,7 +8,7 @@ import {
     DrawerTrigger,
     DrawerTitle,
 } from "@/components/ui/drawer";
-import { ArrowDownToLine, ArrowUpRight, CheckCircle2, ExternalLink, Package } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, CheckCircle2, ExternalLink, Globe, Package } from "lucide-react";
 import { TextScramble } from "@/components/shared/TextScramble";
 
 // ============================================
@@ -39,6 +39,7 @@ const PROJECTS_CONFIG = [
             "Bun",
             "GitHub Actions",
         ],
+        website: "https://www.quickquit.site",
         sourceCode: "https://github.com/choudharyjayesh668/QuickQuit",
         packageLink: "https://www.npmjs.com/package/quickquit",
         downloads: true,
@@ -57,7 +58,7 @@ const PROJECTS_CONFIG = [
             "Forecasts up to 14 days",
             "Localized atmospheric perturbations",
             "Alternate climate scenarios and flood-risk visualisation",
-            "5th place out of 130 teams at Yugaantar DevForge",
+            "Top 8 out of 130 teams at Yugaantar DevForge",
         ],
         tech: ["Python", "PyTorch", "Apple MLX", "NumPy", "FastAPI", "Uvicorn", "Leaflet"],
         sourceCode: "https://github.com/choudharyjayesh668/monsoon-twin",
@@ -146,6 +147,11 @@ function formatDownloads(count) {
     return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(count);
 }
 
+
+const PRIMARY_LINK_CLASS =
+    "inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#CBA35C] text-[var(--theme-text)] font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-[#d6b575] transition-colors";
+const SECONDARY_LINK_CLASS =
+    "inline-flex items-center justify-center gap-2 px-6 py-3 border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider rounded-lg hover:border-[#CBA35C] hover:text-[var(--theme-accent)] transition-colors";
 
 export default function Projects() {
     const sectionRef = useRef(null);
@@ -428,14 +434,26 @@ export default function Projects() {
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                                            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+                                                {selectedProject.website && (
+                                                    <a
+                                                        href={selectedProject.website}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        aria-label={`Visit ${selectedProject.title} official website`}
+                                                        className={PRIMARY_LINK_CLASS}
+                                                    >
+                                                        <Globe className="w-4 h-4" />
+                                                        Official Site
+                                                    </a>
+                                                )}
                                                 {selectedProject.link && selectedProject.link !== "#" && (
                                                     <a
                                                         href={selectedProject.link}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         aria-label={`View live demo of ${selectedProject.title}`}
-                                                        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#CBA35C] text-[var(--theme-text)] font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-[#d6b575] transition-colors"
+                                                        className={PRIMARY_LINK_CLASS}
                                                     >
                                                         <ExternalLink className="w-4 h-4" />
                                                         Live Demo
@@ -447,7 +465,7 @@ export default function Projects() {
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         aria-label={`View source code of ${selectedProject.title}`}
-                                                        className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider rounded-lg hover:border-[#CBA35C] hover:text-[var(--theme-accent)] transition-colors"
+                                                        className={SECONDARY_LINK_CLASS}
                                                     >
                                                         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                                             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -456,7 +474,7 @@ export default function Projects() {
                                                     </a>
                                                 )}
                                                 {selectedProject.packageLink && (
-                                                    <a href={selectedProject.packageLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${selectedProject.title} on npm`} className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] font-['var(--font-dm-mono)'] text-xs uppercase tracking-wider rounded-lg hover:border-[#CBA35C] hover:text-[var(--theme-accent)] transition-colors">
+                                                    <a href={selectedProject.packageLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${selectedProject.title} on npm`} className={SECONDARY_LINK_CLASS}>
                                                         <Package className="w-4 h-4" /> npm Package
                                                     </a>
                                                 )}

@@ -3,6 +3,21 @@
  */
 export const ACHIEVEMENTS_CONFIG = [
   {
+    id: "yugaantar-devforge",
+    title: "Yugaantar DevForge – National-Level Hackathon",
+    issuer: "Top 8 · 130 Teams",
+    date: "",
+    description: "Built Monsoon Twin for Track 2: Multiverse of Monsoon, based on an ISRO-sourced problem statement.",
+    longDescription: "Monsoon Twin is a climate digital twin that models six meteorological variables and forecasts up to 14 days. It simulates localized atmospheric perturbations and alternate climate scenarios, visualizes flood risk, and runs 10-day inference in approximately 0.09–0.14 seconds on a laptop CPU.",
+    tags: ["Python", "PyTorch", "Apple MLX", "NumPy", "FastAPI", "Uvicorn", "Leaflet"],
+    links: [
+      { label: "Official Hackathon Website", url: "https://yugaantar.org", type: "event" },
+      { label: "Project Repository", url: "https://github.com/choudharyjayesh668/monsoon-twin", type: "github" },
+      { label: "Live Demo", url: "https://monsoon-twin-production.up.railway.app", type: "demo" },
+      { label: "Certificate", url: "https://yugaantar.org/certificates/m57axm2fhs77eanr98zkvzakts8hghq9-q579fqhjjvgm1w0w8pebjtfzzs8kbxt0", type: "certificate" },
+    ],
+  },
+  {
     id: "zerohour-hackathon",
     title: "ZeroHour – State-Level Hackathon",
     issuer: "2nd Place · Team Lead",
@@ -16,19 +31,6 @@ export const ACHIEVEMENTS_CONFIG = [
       { label: "Official Hackathon", url: "https://unstop.com/p/zerohour-shunya-club-1797247", type: "event" },
       { label: "Participation Certificate", url: "https://unstop.com/certificate-preview/c6acb76d-91c4-42f1-90ba-d6a61be4b19a", type: "certificate" },
       { label: "2nd Place Certificate", url: "https://drive.google.com/file/d/1kKPR7A2BqrFtwFOK3XfbyIUFFCHwVhq6/view?usp=sharing", type: "certificate" },
-    ],
-  },
-  {
-    id: "yugaantar-devforge",
-    title: "Yugaantar DevForge – Hackathon",
-    issuer: "5th Place · 130 Teams",
-    date: "",
-    description: "Built Monsoon Twin for Track 2: Multiverse of Monsoon, based on an ISRO-sourced problem statement.",
-    longDescription: "Monsoon Twin is a climate digital twin that models six meteorological variables and forecasts up to 14 days. It simulates localized atmospheric perturbations and alternate climate scenarios, visualizes flood risk, and runs 10-day inference in approximately 0.09–0.14 seconds on a laptop CPU.",
-    tags: ["Python", "PyTorch", "Apple MLX", "NumPy", "FastAPI", "Uvicorn", "Leaflet"],
-    links: [
-      { label: "Official Hackathon Website", url: "https://yugaantar.org", type: "event" },
-      { label: "Project Repository", url: "https://github.com/choudharyjayesh668/monsoon-twin", type: "github" },
     ],
   },
   {
