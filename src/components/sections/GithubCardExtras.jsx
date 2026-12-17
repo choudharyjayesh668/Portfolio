@@ -8,13 +8,9 @@ import {
 
 const username = 'choudharyjayesh668'
 const contributions = {
-  Nuxt: {
-    pullRequest: 'https://github.com/nuxt/nuxt/pull/36886',
-    fork: 'https://github.com/choudharyjayesh668/nuxt',
-  },
-  Biome: {
-    pullRequest: 'https://github.com/biomejs/biome/pull/12999',
-    fork: 'https://github.com/choudharyjayesh668/biome',
+  Adobe: {
+    pullRequest: 'https://github.com/adobe/react-spectrum/pull/11126',
+    fork: 'https://github.com/choudharyjayesh668/react-spectrum',
   },
 }
 
@@ -112,12 +108,12 @@ export function OpenSourceContributions() {
 
   return (
     <>
-      {['Biome', 'Nuxt'].map((name) => (
+      {Object.keys(contributions).map((name) => (
         <button
           key={name}
           type="button"
           onClick={() => setSelected(name)}
-          className="group flex flex-col items-center justify-center rounded-lg border border-[var(--theme-border)] bg-[var(--theme-background)] px-3 py-2 text-center transition-colors hover:border-[#CBA35C]/60"
+          className="group col-span-2 flex flex-col items-center justify-center rounded-lg border border-[var(--theme-border)] bg-[var(--theme-background)] px-3 py-2 text-center transition-colors hover:border-[#CBA35C]/60"
         >
           <span className="font-['var(--font-cormorant)'] text-2xl font-semibold leading-tight text-[var(--theme-text)]">{name}</span>
           <span className="mt-1 font-['var(--font-dm-mono)'] text-[10px] text-[var(--theme-accent)] underline decoration-[var(--theme-accent)]/50 underline-offset-2 transition-colors group-hover:decoration-[var(--theme-accent)]">View Details</span>
