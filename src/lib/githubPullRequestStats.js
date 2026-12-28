@@ -1,175 +1,127 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import {
+  EXCLUDED_REPOS,
+  buildGithubPrSearchQuery,
+  fetchAllPublicPullRequests,
+  parseRateLimitResetMs,
+  processGithubPrItems,
+  summarizePullRequests,
+} from './githubPullRequestCore.js'
 
-const CACHE_PREFIX = 'github-pr-list-v3:'
-export const GITHUB_PR_CACHE_TTL = 30 * 60 * 1000
-export const EXCLUDED_REPOS = ['storybookjs/storybook', 'checkstyle/checkstyle']
+export { EXCLUDED_REPOS, buildGithubPrSearchQuery, summarizePullRequests }
 
-const EXCLUDED_SET = new Set(EXCLUDED_REPOS.map((r) => r.toLowerCase()))
+const CACHE_PREFIX = 'github-pr-list-v4:'
+export const GITHUB_PR_POLL_INTERVAL = 60 * 1000
+const FOCUS_REVALIDATE_COOLDOWN = 10 * 1000
 
-const FRIENDLY_REPO_NAMES = {
-  'adobe/react-spectrum': 'Adobe React Spectrum',
-  'adobe/skills': 'Adobe Skills',
-  'parcel-bundler/lightningcss': 'Lightning CSS',
-  'mahimmehta05/nxtassignment': 'NXTAssignment',
-  'choudharyjayesh668/quickquit': 'QuickQuit',
-  'choudharyjayesh668/quickquit-website': 'QuickQuit Website',
-  'choudharyjayesh668/monsoon-twin': 'Monsoon Twin',
-  'choudharyjayesh668/zerohour': 'ZEROHOUR',
-  'choudharyjayesh668/j-drive': 'J-Drive',
-  'choudharyjayesh668/voltdex': 'VoltDex',
-  'choudharyjayesh668/speakfree': 'SpeakFree',
-  'choudharyjayesh668/speakfree-website': 'SpeakFree Website',
-  'choudharyjayesh668/jiludb': 'JiluDB',
-  'choudharyjayesh668/portfolio': 'Portfolio',
-}
-
-// Share one in-flight request across OpenSource and Coding Activity.
 const inflightRequests = new Map()
+const stores = new Map()
 
 function readCache(username) {
   try {
-    const cached = JSON.parse(localStorage.getItem(`${CACHE_PREFIX}${username}`) || 'null')
-    if (cached?.data && Array.isArray(cached.data.items)) return cached
+    const cached = JSON.parse(localStorage.getItem(`${CACHE_PREFIX}${username.toLowerCase()}`) || 'null')
+    if (cached?.data && Array.isArray(cached.data.items) && cached.data.stats) {
+      return cached
+    }
     return null
   } catch {
     return null
   }
 }
 
+function writeCache(username, result) {
+  try {
+    localStorage.setItem(`${CACHE_PREFIX}${username.toLowerCase()}`, JSON.stringify(result))
+  } catch {
+    // Keep live result usable when browser storage is unavailable.
+  }
+}
+
 export function getCachedGithubPullRequests(username) {
   const cached = readCache(username)
-  return cached ? { ...cached, fresh: Date.now() - cached.fetchedAt < GITHUB_PR_CACHE_TTL } : null
-}
-
-function getRepoFullName(repositoryUrl = '') {
-  const parts = repositoryUrl.split('/')
-  if (parts.length < 2) return ''
-  return `${parts.at(-2)}/${parts.at(-1)}`
-}
-
-export function getPullRequestStatus(item) {
-  if (item.pull_request?.merged_at) return 'Merged'
-  if (item.state === 'open' && item.draft) return 'Draft'
-  if (item.state === 'open') return 'Open'
-  return 'Closed without merge'
-}
-
-export function summarizePullRequests(items) {
-  const empty = () => ({ total: 0, merged: 0, open: 0, draft: 0, closedUnmerged: 0 })
-  const all = empty()
-  const external = empty()
-  const personal = empty()
-
-  for (const item of items) {
-    const buckets = [all, item.isExternal ? external : personal]
-    for (const bucket of buckets) {
-      bucket.total += 1
-      if (item.status === 'Merged') bucket.merged += 1
-      else if (item.status === 'Draft') bucket.draft += 1
-      else if (item.status === 'Open') bucket.open += 1
-      else bucket.closedUnmerged += 1
-    }
-  }
-
-  return { all, external, personal }
-}
-
-function normalizePullRequest(item, username) {
-  const repoFullName = getRepoFullName(item.repository_url)
-  const lowerFull = repoFullName.toLowerCase()
-  const [owner = '', repoName = repoFullName] = repoFullName.split('/')
-  const isExternal = Boolean(owner) && owner.toLowerCase() !== username.toLowerCase()
-
+  if (!cached) return null
   return {
-    id: item.id,
-    repoFullName,
-    repoOwner: owner,
-    repoName,
-    displayRepo: FRIENDLY_REPO_NAMES[lowerFull] || (isExternal ? repoFullName : repoName),
-    number: item.number,
-    prLabel: `#${item.number}`,
-    title: item.title,
-    url: item.html_url,
-    createdAt: item.created_at,
-    isExternal,
-    status: getPullRequestStatus(item),
+    ...cached,
+    fresh: Date.now() - cached.fetchedAt < GITHUB_PR_POLL_INTERVAL,
   }
 }
 
-export function buildGithubPrSearchQuery(username) {
-  const exclusions = EXCLUDED_REPOS.map((repo) => `-repo:${repo}`).join(' ')
-  return `is:pr is:public author:${username} ${exclusions}`
+export function getGithubPrSearchUrl(username) {
+  return `https://github.com/pulls?q=${encodeURIComponent(buildGithubPrSearchQuery(username))}`
 }
 
-async function fetchSearchPage(query, page, signal) {
-  const params = new URLSearchParams({
-    q: query,
-    sort: 'created',
-    order: 'desc',
-    per_page: '100',
-    page: String(page),
+async function fetchFromServerlessApi(username) {
+  const response = await fetch(`/api/github-prs?username=${encodeURIComponent(username)}`, {
+    headers: { Accept: 'application/json' },
   })
-  const response = await fetch(`https://api.github.com/search/issues?${params}`, {
-    signal,
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
-  })
+  const contentType = response.headers?.get?.('content-type') || ''
 
-  if (!response.ok) {
-    throw new Error(
-      response.status === 403 || response.status === 429
-        ? 'GitHub API rate limit reached'
-        : 'GitHub pull request data is unavailable',
-    )
+  if (response.status === 429) {
+    const payload = contentType.includes('application/json') ? await response.json().catch(() => null) : null
+    const error = new Error('GitHub API rate limit reached')
+    error.status = 429
+    error.isRateLimit = true
+    error.resetAt = payload?.resetAt || parseRateLimitResetMs(response.headers)
+    throw error
+  }
+
+  if (!response.ok || !contentType.includes('application/json')) {
+    return null
   }
 
   const payload = await response.json()
-  if (payload.incomplete_results || !Array.isArray(payload.items)) {
-    throw new Error('GitHub returned incomplete pull request data')
+  if (!Array.isArray(payload?.items) || !payload?.stats) {
+    return null
   }
-  return payload
+
+  return {
+    data: {
+      items: payload.items,
+      stats: payload.stats,
+      truncated: Boolean(payload.truncated),
+      privateCount: typeof payload.privateCount === 'number' ? payload.privateCount : null,
+    },
+    fetchedAt: payload.fetchedAt || Date.now(),
+  }
 }
 
-export async function fetchGithubPullRequests(username, { force = false } = {}) {
+export async function fetchGithubPullRequests(username, { force = false, useApiRoute } = {}) {
   const key = username.toLowerCase()
   if (!force && inflightRequests.has(key)) {
     return inflightRequests.get(key)
   }
 
+  // Only hit /api/github-prs in production builds (Vercel serverless) so dev avoids HTML 404s.
+  const shouldTryApi =
+    typeof useApiRoute === 'boolean' ? useApiRoute : Boolean(import.meta.env?.PROD)
+
   const promise = (async () => {
-    const query = buildGithubPrSearchQuery(username)
-    const rawItems = []
-    let page = 1
-    let totalCount = 0
+    let result = null
 
-    // GitHub Search API caps accessible results at 1,000 items (10 pages of 100).
-    while (page <= 10) {
-      const payload = await fetchSearchPage(query, page)
-      totalCount = payload.total_count
-      rawItems.push(...payload.items)
-      if (payload.items.length < 100 || rawItems.length >= totalCount) break
-      page += 1
+    if (shouldTryApi) {
+      try {
+        result = await fetchFromServerlessApi(username)
+      } catch (err) {
+        if (err?.isRateLimit) throw err
+        result = null
+      }
     }
 
-    const items = rawItems
-      .filter((item) => !EXCLUDED_SET.has(getRepoFullName(item.repository_url).toLowerCase()))
-      .map((item) => normalizePullRequest(item, username))
-      .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-
-    const stats = summarizePullRequests(items)
-    const result = {
-      data: { items, stats, truncated: totalCount > 1000 },
-      fetchedAt: Date.now(),
+    if (!result) {
+      const live = await fetchAllPublicPullRequests(username)
+      // Re-run normalization guard only if raw items leaked; fetchAllPublicPullRequests already normalizes.
+      result = {
+        data: {
+          items: live.items,
+          stats: live.stats,
+          truncated: live.truncated,
+          privateCount: null,
+        },
+        fetchedAt: live.fetchedAt,
+      }
     }
 
-    try {
-      localStorage.setItem(`${CACHE_PREFIX}${username}`, JSON.stringify(result))
-    } catch {
-      // Keep live result usable when browser storage is unavailable.
-    }
-
+    writeCache(username, result)
     return result
   })()
 
@@ -181,63 +133,189 @@ export async function fetchGithubPullRequests(username, { force = false } = {}) 
   }
 }
 
-export function getGithubPrSearchUrl(username) {
-  return `https://github.com/pulls?q=${encodeURIComponent(buildGithubPrSearchQuery(username))}`
+function createStore(username) {
+  const cached = getCachedGithubPullRequests(username)
+  const store = {
+    username,
+    snapshot: {
+      result: cached,
+      loading: !cached,
+      refreshing: false,
+      error: null,
+      isRateLimited: false,
+      rateLimitedUntil: null,
+      lastUpdatedAt: cached?.fetchedAt || null,
+    },
+    listeners: new Set(),
+    pollTimer: null,
+    teardownEvents: null,
+    hasTriggeredInitialFetch: false,
+  }
+
+  function emit() {
+    for (const listener of store.listeners) {
+      listener(store.snapshot)
+    }
+  }
+
+  function updateSnapshot(patch) {
+    store.snapshot = { ...store.snapshot, ...patch }
+    emit()
+  }
+
+  function clearPollTimer() {
+    if (store.pollTimer !== null) {
+      window.clearTimeout(store.pollTimer)
+      store.pollTimer = null
+    }
+  }
+
+  function scheduleNextPoll() {
+    clearPollTimer()
+    if (store.listeners.size === 0 || document.visibilityState !== 'visible') return
+
+    const now = Date.now()
+    const rateWait =
+      store.snapshot.rateLimitedUntil && store.snapshot.rateLimitedUntil > now
+        ? store.snapshot.rateLimitedUntil - now
+        : 0
+    const delay = Math.max(GITHUB_PR_POLL_INTERVAL, rateWait)
+
+    store.pollTimer = window.setTimeout(() => {
+      if (document.visibilityState === 'visible') {
+        void runFetch({ force: false })
+      }
+    }, delay)
+  }
+
+  async function runFetch({ force = false } = {}) {
+    const now = Date.now()
+    if (!force && store.snapshot.rateLimitedUntil && store.snapshot.rateLimitedUntil > now) {
+      scheduleNextPoll()
+      return
+    }
+
+    const hasData = Boolean(store.snapshot.result)
+    updateSnapshot({
+      loading: !hasData,
+      refreshing: true,
+      error: force ? null : store.snapshot.error,
+    })
+
+    try {
+      const next = await fetchGithubPullRequests(store.username, { force })
+      updateSnapshot({
+        result: { ...next, fresh: true },
+        loading: false,
+        refreshing: false,
+        error: null,
+        isRateLimited: false,
+        rateLimitedUntil: null,
+        lastUpdatedAt: next.fetchedAt,
+      })
+    } catch (err) {
+      const isRateLimit = Boolean(err?.isRateLimit)
+      const rateLimitedUntil = isRateLimit
+        ? err.resetAt || Date.now() + GITHUB_PR_POLL_INTERVAL
+        : store.snapshot.rateLimitedUntil
+      updateSnapshot({
+        loading: false,
+        refreshing: false,
+        error: err?.message || 'Unable to load pull requests',
+        isRateLimited: isRateLimit,
+        rateLimitedUntil,
+      })
+    } finally {
+      scheduleNextPoll()
+    }
+  }
+
+  function start() {
+    if (store.teardownEvents) return
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        const last = store.snapshot.lastUpdatedAt || 0
+        if (Date.now() - last >= FOCUS_REVALIDATE_COOLDOWN) {
+          void runFetch({ force: false })
+        } else {
+          scheduleNextPoll()
+        }
+      } else {
+        clearPollTimer()
+      }
+    }
+
+    const handleFocus = () => {
+      if (document.visibilityState !== 'visible') return
+      const last = store.snapshot.lastUpdatedAt || 0
+      if (Date.now() - last >= FOCUS_REVALIDATE_COOLDOWN) {
+        void runFetch({ force: false })
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    window.addEventListener('focus', handleFocus)
+
+    store.teardownEvents = () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      window.removeEventListener('focus', handleFocus)
+      clearPollTimer()
+      store.teardownEvents = null
+    }
+
+    // Immediate background revalidation on first mount (preserving cached data).
+    if (!store.hasTriggeredInitialFetch) {
+      store.hasTriggeredInitialFetch = true
+      void runFetch({ force: false })
+    } else if (document.visibilityState === 'visible') {
+      scheduleNextPoll()
+    }
+  }
+
+  function stopIfIdle() {
+    if (store.listeners.size > 0) return
+    store.teardownEvents?.()
+    store.hasTriggeredInitialFetch = false
+  }
+
+  store.subscribe = (listener) => {
+    store.listeners.add(listener)
+    start()
+    listener(store.snapshot)
+    return () => {
+      store.listeners.delete(listener)
+      stopIfIdle()
+    }
+  }
+
+  store.refresh = () => runFetch({ force: true })
+  return store
+}
+
+function getStore(username) {
+  const key = username.toLowerCase()
+  if (!stores.has(key)) {
+    stores.set(key, createStore(username))
+  }
+  return stores.get(key)
 }
 
 export function useGithubPullRequests(username) {
-  const [state, setState] = useState(() => {
-    const cached = getCachedGithubPullRequests(username)
-    return {
-      result: cached,
-      loading: !cached,
-      error: null,
-    }
-  })
-  const [refreshTick, setRefreshTick] = useState(0)
+  const [snapshot, setSnapshot] = useState(() => getStore(username).snapshot)
 
   useEffect(() => {
-    let active = true
-    const cached = getCachedGithubPullRequests(username)
+    const store = getStore(username)
+    return store.subscribe(setSnapshot)
+  }, [username])
 
-    if (cached?.fresh && refreshTick === 0) {
-      setState({ result: cached, loading: false, error: null })
-      return undefined
-    }
-
-    setState((prev) => ({
-      result: cached || prev.result,
-      loading: !cached && !prev.result,
-      error: null,
-    }))
-
-    fetchGithubPullRequests(username, { force: refreshTick > 0 })
-      .then((next) => {
-        if (!active) return
-        setState({ result: { ...next, fresh: true }, loading: false, error: null })
-      })
-      .catch((err) => {
-        if (!active) return
-        setState((prev) => ({
-          result: cached || prev.result,
-          loading: false,
-          error: err.message || 'Unable to load pull requests',
-        }))
-      })
-
-    const delay = cached?.fresh
-      ? GITHUB_PR_CACHE_TTL - (Date.now() - cached.fetchedAt)
-      : GITHUB_PR_CACHE_TTL
-    const timer = window.setTimeout(() => setRefreshTick((n) => n + 1), Math.max(delay, 60_000))
-
-    return () => {
-      active = false
-      window.clearTimeout(timer)
-    }
-  }, [username, refreshTick])
+  const refresh = useCallback(() => getStore(username).refresh(), [username])
 
   return {
-    ...state,
-    retry: () => setRefreshTick((n) => n + 1),
+    ...snapshot,
+    refresh,
+    retry: refresh,
   }
 }
+
+export { processGithubPrItems }

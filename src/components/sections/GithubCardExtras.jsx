@@ -5,21 +5,36 @@ function formatCount(count) {
   return new Intl.NumberFormat('en-US').format(count)
 }
 
-function formatDate(timestamp) {
-  return new Date(timestamp).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
+function formatUpdatedTime(timestamp) {
+  if (!timestamp) return ''
+  const date = new Date(timestamp)
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleTimeString('en-GB', {
+    hour: 'numeric',
+    minute: '2-digit',
   })
+}
+
+function formatBreakdown(bucket) {
+  const parts = [
+    `${formatCount(bucket.merged)} merged`,
+    `${formatCount(bucket.open)} open`,
+    `${formatCount(bucket.draft)} draft`,
+  ]
+  if (bucket.closed > 0) parts.push(`${formatCount(bucket.closed)} closed`)
+  return parts.join(' · ')
 }
 
 export function GithubPullRequestStats() {
   const username = SITE.githubUsername
-  const { result, loading, error, retry } = useGithubPullRequests(username)
+  const { result, loading, refreshing, error, lastUpdatedAt, refresh } =
+    useGithubPullRequests(username)
   const stats = result?.data?.stats
   const all = stats?.all
   const external = stats?.external
+  const privateCount = result?.data?.privateCount
   const searchUrl = getGithubPrSearchUrl(username)
+  const updatedTime = formatUpdatedTime(lastUpdatedAt)
 
   return (
     <div className="space-y-2.5">
@@ -30,14 +45,12 @@ export function GithubPullRequestStats() {
           rel="noopener noreferrer"
           className="rounded-[10px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-3.5 py-3 transition-colors hover:border-[var(--control-border)]"
         >
-          <p className="font-mono text-[12px] text-[var(--muted-ink)]">Filtered PRs (all)</p>
+          <p className="font-mono text-[12px] text-[var(--muted-ink)]">Public PRs</p>
           <p className="mt-1 font-sans text-[28px] font-semibold leading-none tracking-tight tabular-nums text-[var(--ink)]">
             {all ? formatCount(all.total) : loading ? '…' : '—'}
           </p>
           <p className="mt-1.5 font-mono text-[12px] text-[var(--secondary)]">
-            {all
-              ? `${formatCount(all.merged)} merged · ${formatCount(all.open)} open · ${formatCount(all.draft)} draft`
-              : 'Excl. Storybook & Checkstyle'}
+            {all ? formatBreakdown(all) : 'Excl. Storybook & Checkstyle'}
           </p>
         </a>
 
@@ -52,9 +65,7 @@ export function GithubPullRequestStats() {
             {external ? formatCount(external.total) : loading ? '…' : '—'}
           </p>
           <p className="mt-1.5 font-mono text-[12px] text-[var(--secondary)]">
-            {external
-              ? `${formatCount(external.merged)} merged · ${formatCount(external.open)} open · ${formatCount(external.draft)} draft`
-              : 'Excl. Storybook & Checkstyle'}
+            {external ? formatBreakdown(external) : 'Excl. Storybook & Checkstyle'}
           </p>
         </a>
       </div>
@@ -62,13 +73,15 @@ export function GithubPullRequestStats() {
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] text-[var(--muted-ink)]">
         <span>
           {result
-            ? `Excl. Storybook & Checkstyle · Cached ${formatDate(result.fetchedAt)}${all?.closedUnmerged ? ` · ${all.closedUnmerged} closed` : ''}`
+            ? `Updated ${updatedTime}${refreshing ? ' · Refreshing…' : ''}${
+                privateCount ? ` · +${formatCount(privateCount)} private` : ''
+              }`
             : error
               ? 'GitHub API unavailable.'
               : 'Loading live PR counts…'}
         </span>
         {error && (
-          <button type="button" onClick={retry} className="text-[var(--link)] hover:underline">
+          <button type="button" onClick={refresh} className="text-[var(--link)] hover:underline">
             Retry
           </button>
         )}

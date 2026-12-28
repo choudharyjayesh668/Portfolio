@@ -28,11 +28,14 @@ export const SITE = {
 export const FEATURED_OPEN_SOURCE = {
   repo: 'Adobe React Spectrum',
   prLabel: '#11126',
+  originalTitle: 'fix: provide field and overlay context to custom render roots',
   prUrl: 'https://github.com/adobe/react-spectrum/pull/11126',
   issueLabel: '#10626',
   issueUrl: 'https://github.com/adobe/react-spectrum/issues/10626',
   status: 'Merged',
   title: 'Keeping custom inputs accessible',
+  summary:
+    'I fixed an accessibility issue in Adobe React Spectrum that caused custom input fields to lose their labels and affected tooltip and popover positioning.',
   problem:
     'Custom TextField and SearchField labels sat outside React context and lost their accessible names; Popover and Tooltip arrows mispositioned.',
   solution:

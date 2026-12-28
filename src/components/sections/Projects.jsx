@@ -352,8 +352,15 @@ export default function Projects() {
                 <p className="font-mono text-[12px] text-[var(--muted-ink)]">
                   {String(idx + 1).padStart(2, '0')} · {project.label}
                 </p>
-                <h3 className="mt-1 font-heading text-[28px] font-semibold leading-[1.1] text-[var(--ink)]">
-                  {project.title}
+                <h3 className="mt-1 flex items-center gap-2 font-heading text-[28px] font-semibold leading-[1.1] text-[var(--ink)]">
+                  {project.id === 'quickquit' && (
+                    <img
+                      src="/quickquit-icon.png"
+                      alt="QuickQuit app icon"
+                      className="h-6 w-6 shrink-0 rounded-[22%] object-contain"
+                    />
+                  )}
+                  <span>{project.title}</span>
                 </h3>
                 <p className="mt-1.5 text-[15px] leading-[1.55] text-[var(--secondary)]">
                   {project.tagline}
@@ -397,6 +404,15 @@ export default function Projects() {
         onClose={() => setSelectedProject(null)}
         title={selectedProject?.title || ''}
         subtitle={selectedProject?.label}
+        icon={
+          selectedProject?.id === 'quickquit' ? (
+            <img
+              src="/quickquit-icon.png"
+              alt="QuickQuit app icon"
+              className="h-8 w-8 rounded-[22%] object-contain"
+            />
+          ) : null
+        }
         wide
       >
         {selectedProject && (

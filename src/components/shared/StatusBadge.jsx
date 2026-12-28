@@ -32,6 +32,15 @@ const STATUS_META = {
       borderColor: 'var(--status-draft-border)',
     },
   },
+  Closed: {
+    Icon: XCircle,
+    label: 'Closed',
+    style: {
+      backgroundColor: 'var(--status-closed-bg)',
+      color: 'var(--status-closed-fg)',
+      borderColor: 'var(--status-closed-border)',
+    },
+  },
   'Closed without merge': {
     Icon: XCircle,
     label: 'Closed',

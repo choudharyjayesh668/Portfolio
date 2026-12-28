@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 
-export default function DialogModal({ open, onClose, title, subtitle, children, wide = false }) {
+export default function DialogModal({ open, onClose, title, subtitle, icon, children, wide = false }) {
   const dialogRef = useRef(null)
   const triggerRef = useRef(null)
 
@@ -45,16 +45,19 @@ export default function DialogModal({ open, onClose, title, subtitle, children, 
       {open && (
         <div className="rise-in flex max-h-[90vh] flex-col" style={{ animationDuration: '220ms' }}>
           <div className="flex items-start justify-between gap-4 border-b border-[var(--divider)] bg-[var(--surface-secondary)] px-5 py-4 md:px-6">
-            <div className="min-w-0">
-              {subtitle && (
-                <p className="font-mono text-[12px] text-[var(--muted-ink)]">{subtitle}</p>
-              )}
-              <h2
-                id="modal-title"
-                className="mt-0.5 font-heading text-[26px] font-semibold leading-tight text-[var(--ink)] md:text-[30px]"
-              >
-                {title}
-              </h2>
+            <div className="flex min-w-0 items-center gap-3">
+              {icon && <div className="shrink-0">{icon}</div>}
+              <div className="min-w-0">
+                {subtitle && (
+                  <p className="font-mono text-[12px] text-[var(--muted-ink)]">{subtitle}</p>
+                )}
+                <h2
+                  id="modal-title"
+                  className="mt-0.5 font-heading text-[26px] font-semibold leading-tight text-[var(--ink)] md:text-[30px]"
+                >
+                  {title}
+                </h2>
+              </div>
             </div>
             <button
               type="button"
