@@ -1,39 +1,8 @@
-import { useState } from 'react'
-import { ArrowDown, ArrowUpRight, Check, Loader2 } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { SITE } from '@/lib/portfolioData'
 
 export default function Hero() {
-  const [downloadState, setDownloadState] = useState('idle')
   const resumePath = `${import.meta.env.BASE_URL}${encodeURIComponent(SITE.resumeFilename)}`
-
-  const handleDownloadResume = async (event) => {
-    event.preventDefault()
-    if (downloadState === 'downloading') return
-    setDownloadState('downloading')
-    try {
-      const response = await fetch(resumePath)
-      const contentType = response.headers.get('content-type') || ''
-      if (!response.ok || (!contentType.includes('pdf') && !contentType.includes('octet-stream'))) {
-        throw new Error('PDF unavailable')
-      }
-      const blob = await response.blob()
-      const header = await blob.slice(0, 5).text()
-      if (!header.startsWith('%PDF-')) throw new Error('Invalid PDF')
-      const blobUrl = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = blobUrl
-      link.download = SITE.resumeFilename
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      window.URL.revokeObjectURL(blobUrl)
-      setDownloadState('downloaded')
-      window.setTimeout(() => setDownloadState('idle'), 2400)
-    } catch {
-      setDownloadState('idle')
-      window.open(resumePath, '_blank', 'noopener,noreferrer')
-    }
-  }
 
   return (
     <section
@@ -69,18 +38,12 @@ export default function Hero() {
 
             <a
               href={resumePath}
-              download={SITE.resumeFilename}
-              onClick={handleDownloadResume}
+              target="_blank"
+              rel="noopener noreferrer"
               className="tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[8px] border border-[var(--control-border)] bg-[var(--surface-primary)] px-5 py-2.5 font-sans text-[14px] font-medium text-[var(--ink)] hover:bg-[var(--surface-secondary)] sm:w-auto"
             >
-              {downloadState === 'downloading' ? (
-                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
-              ) : downloadState === 'downloaded' ? (
-                <Check aria-hidden="true" className="h-4 w-4 text-[var(--status-open-fg)]" />
-              ) : (
-                <ArrowDown aria-hidden="true" className="h-4 w-4" />
-              )}
-              <span>{downloadState === 'downloaded' ? 'Downloaded' : 'Download résumé'}</span>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <span>View résumé</span>
             </a>
           </div>
         </div>

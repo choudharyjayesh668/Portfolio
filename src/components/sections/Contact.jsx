@@ -50,10 +50,10 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="section-pad scroll-mt-[68px] bg-[var(--surface-secondary)]"
+      className="scroll-mt-[68px] bg-[var(--surface-secondary)] py-14 md:py-16 lg:py-20"
     >
       <div className="section-wrap">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center md:gap-10">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
           <div>
             <h2 id="contact-heading" className="section-heading">
               Let’s work together.
@@ -83,38 +83,38 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="editorial-card p-5 md:min-w-[360px]">
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <span className="select-all break-all font-mono text-[13px] font-medium text-[var(--ink)]">
+          <div className="editorial-card w-full p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="select-all break-words font-heading text-[24px] font-semibold leading-[1.15] tracking-[-0.01em] text-[var(--ink)] sm:text-[28px] lg:text-[32px]">
                 {SITE.email}
               </span>
               <button
                 type="button"
                 onClick={copyEmail}
-                className="tactile inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[8px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-3 py-1 font-sans text-[13px] font-medium text-[var(--ink)] hover:border-[var(--control-border)]"
+                className="tactile inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-[8px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-3.5 py-2 font-sans text-[13px] font-medium text-[var(--ink)] hover:border-[var(--control-border)]"
               >
                 {copied ? (
                   <>
-                    <Check aria-hidden="true" className="h-3.5 w-3.5 text-[var(--status-open-fg)]" />
+                    <Check aria-hidden="true" className="h-4 w-4 text-[var(--status-open-fg)]" />
                     Copied
                   </>
                 ) : (
                   <>
-                    <Copy aria-hidden="true" className="h-3.5 w-3.5" />
+                    <Copy aria-hidden="true" className="h-4 w-4" />
                     Copy
                   </>
                 )}
               </button>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => {
                   setHelperNote('')
                   setIsModalOpen(true)
                 }}
-                className="tactile inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[var(--action)] px-4 py-2 font-sans text-[14px] font-medium text-[var(--action-ink)] hover:bg-[var(--action-hover)]"
+                className="tactile inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[var(--action)] px-5 py-2.5 font-sans text-[14px] font-medium text-[var(--action-ink)] hover:bg-[var(--action-hover)]"
               >
                 <PenSquare aria-hidden="true" className="h-4 w-4" />
                 Write a message
@@ -122,7 +122,7 @@ export default function Contact() {
 
               <a
                 href={`mailto:${SITE.email}`}
-                className="tactile inline-flex min-h-11 items-center gap-1.5 rounded-[8px] border border-[var(--control-border)] bg-[var(--surface-primary)] px-4 py-2 font-sans text-[14px] font-medium text-[var(--ink)] hover:bg-[var(--surface-secondary)]"
+                className="tactile inline-flex min-h-11 items-center gap-1.5 rounded-[8px] border border-[var(--control-border)] bg-[var(--surface-primary)] px-5 py-2.5 font-sans text-[14px] font-medium text-[var(--ink)] hover:bg-[var(--surface-secondary)]"
               >
                 <Mail aria-hidden="true" className="h-4 w-4" />
                 Open email app
