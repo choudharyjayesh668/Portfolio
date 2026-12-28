@@ -26,7 +26,8 @@ export default function GithubCalendarWrapper({ username }) {
           throw new Error('Complete contribution data is unavailable')
         }
         const rangeContributions = data.contributions.filter(({ date }) => date >= startDate && date <= endDate)
-        const expectedDays = (Date.parse(`${endDate}T00:00:00Z`) - Date.parse(`${startDate}T00:00:00Z`)) / (24 * 60 * 60 * 1000) + 1
+        const expectedDays =
+          (Date.parse(`${endDate}T00:00:00Z`) - Date.parse(`${startDate}T00:00:00Z`)) / (24 * 60 * 60 * 1000) + 1
         if (rangeContributions.length !== expectedDays) throw new Error('Complete contribution data is unavailable')
         const contributionTotal = rangeContributions.reduce((sum, day) => sum + Number(day.count), 0)
         setActivities(rangeContributions)
@@ -46,17 +47,20 @@ export default function GithubCalendarWrapper({ username }) {
 
   if (error) {
     return (
-      <div role="status" className="flex min-h-[140px] w-full flex-col items-center justify-center gap-3 px-4 text-center">
-        <p className="font-['var(--font-dm-mono)'] text-xs text-[var(--theme-muted)]">
-          GitHub contribution data is temporarily unavailable.
+      <div
+        role="status"
+        className="flex min-h-[120px] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--theme-border)] px-4 text-center"
+      >
+        <p className="text-sm text-[var(--theme-muted)]">
+          Live GitHub contribution graph is unavailable right now.
         </p>
-        <div className="flex items-center gap-4 font-['var(--font-dm-mono)'] text-xs">
+        <div className="flex items-center gap-4 font-mono text-xs">
           <button
             type="button"
             onClick={() => setRetryKey((key) => key + 1)}
             className="text-[var(--theme-accent)] hover:underline"
           >
-            Try again
+            Retry
           </button>
           <a
             href={`https://github.com/${username}`}
@@ -64,7 +68,7 @@ export default function GithubCalendarWrapper({ username }) {
             rel="noopener noreferrer"
             className="text-[var(--theme-accent)] hover:underline"
           >
-            View GitHub profile
+            Open GitHub profile ↗
           </a>
         </div>
       </div>
@@ -73,7 +77,11 @@ export default function GithubCalendarWrapper({ username }) {
 
   if (!activities) {
     return (
-      <div role="status" aria-live="polite" className="flex min-h-[140px] w-full items-center justify-center text-xs font-['var(--font-dm-mono)'] text-[var(--theme-muted)]">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex min-h-[120px] w-full items-center justify-center rounded-lg border border-dashed border-[var(--theme-border)] font-mono text-xs text-[var(--theme-muted)]"
+      >
         Loading GitHub contributions…
       </div>
     )

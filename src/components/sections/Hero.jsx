@@ -1,194 +1,111 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Check, Download, Loader2 } from 'lucide-react'
-import { useMagnetic } from '@/hooks/useMagnetic'
+import { useState } from 'react'
+import { ArrowDown, ArrowUpRight, Check, Loader2 } from 'lucide-react'
+import { SITE } from '@/lib/portfolioData'
 
-const highlights = [
-  'Backend & Full-Stack Development',
-  'Java & Data Structures',
-  'Open-source Contributions',
-  'Personal Projects & Developer Tools',
-]
-const resumeFilename = 'Jayesh Choudhary Resume.pdf'
+function QuickQuitKeycaps() {
+  const keys = [
+    { symbol: '⌃', label: 'Control', width: 'min-w-[4.5rem] sm:min-w-[5.25rem]' },
+    { symbol: '⇧', label: 'Shift', width: 'min-w-[4.25rem] sm:min-w-[5rem]' },
+    { symbol: 'Q', label: 'Quit', width: 'min-w-[3.75rem] sm:min-w-[4.25rem]' },
+  ]
 
-function HeroGrid() {
-  const canvasRef = useRef(null)
+  return (
+    <div
+      aria-label="Illustration of the QuickQuit shortcut keys: Control, Shift and Q"
+      role="img"
+      className="relative overflow-hidden rounded-xl border border-[var(--divider)] bg-[#04202E] p-6 sm:p-8"
+    >
+      {/* Overlapping seven-colour blue bands (decorative) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute -left-10 -top-10 h-44 w-72 -rotate-12 rounded-full"
+          style={{ backgroundColor: '#0A3C55' }}
+        />
+        <div
+          className="absolute -right-8 top-4 h-36 w-64 rotate-6 rounded-full"
+          style={{ backgroundColor: '#0F5E83' }}
+        />
+        <div
+          className="absolute -bottom-14 left-12 h-36 w-80 -rotate-6 rounded-full"
+          style={{ backgroundColor: '#1786B4' }}
+        />
+        <div
+          className="absolute -bottom-16 -right-10 h-28 w-44 rotate-12 rounded-full opacity-90"
+          style={{ backgroundColor: '#4FB3DA' }}
+        />
+      </div>
 
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const section = canvas?.parentElement
-    const context = canvas?.getContext('2d')
-    const glowCanvas = document.createElement('canvas')
-    const glowContext = glowCanvas.getContext('2d')
-    if (!canvas || !section || !context || !glowContext) return undefined
+      {/* Compact keycap tray */}
+      <div className="relative z-10 flex flex-col items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          {keys.map((key, index) => (
+            <div key={key.label} className="flex items-center gap-2 sm:gap-3">
+              <div
+                className={`${key.width} flex h-[4.5rem] flex-col items-center justify-center rounded-lg border-2 border-[#4FB3DA] bg-[#04202E] px-2.5 text-[#E1F2FA] shadow-[0_5px_0_#0A3C55] sm:h-20`}
+              >
+                <span className="font-sans text-xl font-semibold leading-none sm:text-2xl">
+                  {key.symbol}
+                </span>
+                <span className="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#98D5EE]">
+                  {key.label}
+                </span>
+              </div>
+              {index < keys.length - 1 && (
+                <span aria-hidden="true" className="font-mono text-sm font-medium text-[#E1F2FA]">
+                  +
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const pointer = { x: -1000, y: -1000, targetX: -1000, targetY: -1000, strength: 0, targetStrength: 0 }
-    let width = 0
-    let height = 0
-    let frame = 0
-
-    const resize = () => {
-      const bounds = section.getBoundingClientRect()
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
-      width = bounds.width
-      height = bounds.height
-      canvas.width = Math.round(width * ratio)
-      canvas.height = Math.round(height * ratio)
-      glowCanvas.width = canvas.width
-      glowCanvas.height = canvas.height
-      context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      glowContext.setTransform(ratio, 0, 0, ratio, 0, 0)
-      scheduleDraw()
-    }
-
-    const deform = (x, y) => {
-      const dx = x - pointer.x
-      const dy = y - pointer.y
-      const distance = Math.hypot(dx, dy)
-      if (distance < 1 || pointer.strength <= 0.005) return [x, y]
-      const influence = Math.exp(-(distance * distance) / (2 * 190 * 190))
-      const pull = 28 * influence * pointer.strength
-      return [x - (dx / distance) * pull, y - (dy / distance) * pull]
-    }
-
-    const drawGrid = (targetContext) => {
-      const spacing = 52
-      targetContext.beginPath()
-      for (let lineX = 0; lineX <= width; lineX += spacing) {
-        for (let y = 0; y <= height; y += 9) {
-          const [x1, y1] = deform(lineX, y)
-          if (y === 0) targetContext.moveTo(x1, y1)
-          else targetContext.lineTo(x1, y1)
-        }
-      }
-      for (let lineY = 0; lineY <= height; lineY += spacing) {
-        for (let x = 0; x <= width; x += 9) {
-          const [x1, y1] = deform(x, lineY)
-          if (x === 0) targetContext.moveTo(x1, y1)
-          else targetContext.lineTo(x1, y1)
-        }
-      }
-      targetContext.stroke()
-    }
-
-    const draw = () => {
-      context.clearRect(0, 0, width, height)
-      const theme = getComputedStyle(document.documentElement)
-      context.strokeStyle = theme.getPropertyValue('--hero-grid-line').trim() || 'rgba(138, 100, 45, 0.12)'
-      context.lineWidth = 0.7
-      drawGrid(context)
-
-      if (pointer.strength > 0.01) {
-        glowContext.clearRect(0, 0, width, height)
-        glowContext.strokeStyle = theme.getPropertyValue('--hero-grid-glow').trim() || 'rgba(203, 163, 92, 0.24)'
-        glowContext.lineWidth = 0.9
-        glowContext.shadowColor = glowContext.strokeStyle
-        glowContext.shadowBlur = 8 * pointer.strength
-        drawGrid(glowContext)
-
-        glowContext.shadowBlur = 0
-        glowContext.globalCompositeOperation = 'destination-in'
-        const fade = glowContext.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 270)
-        fade.addColorStop(0, 'rgba(255, 255, 255, 0.62)')
-        fade.addColorStop(0.48, 'rgba(255, 255, 255, 0.24)')
-        fade.addColorStop(1, 'rgba(255, 255, 255, 0)')
-        glowContext.fillStyle = fade
-        glowContext.fillRect(0, 0, width, height)
-        glowContext.globalCompositeOperation = 'source-over'
-        context.drawImage(glowCanvas, 0, 0, width, height)
-      }
-    }
-
-    function scheduleDraw() {
-      if (!frame) frame = window.requestAnimationFrame(render)
-    }
-
-    function render() {
-      frame = 0
-      pointer.x += (pointer.targetX - pointer.x) * 0.18
-      pointer.y += (pointer.targetY - pointer.y) * 0.18
-      pointer.strength += (pointer.targetStrength - pointer.strength) * 0.16
-      draw()
-
-      const moving = Math.abs(pointer.targetX - pointer.x) > 0.5 ||
-        Math.abs(pointer.targetY - pointer.y) > 0.5 ||
-        Math.abs(pointer.targetStrength - pointer.strength) > 0.01
-      if (moving) scheduleDraw()
-    }
-
-    const onPointerMove = (event) => {
-      if (reduceMotion.matches || event.pointerType === 'touch') return
-      const hasSelection = window.getSelection()?.isCollapsed === false
-      if (hasSelection || event.buttons > 0) {
-        onPointerLeave()
-        return
-      }
-
-      const bounds = section.getBoundingClientRect()
-      pointer.targetX = event.clientX - bounds.left
-      pointer.targetY = event.clientY - bounds.top
-      pointer.targetStrength = 1
-      scheduleDraw()
-    }
-
-    const onPointerLeave = () => {
-      pointer.targetStrength = 0
-      scheduleDraw()
-    }
-
-    const observer = new ResizeObserver(resize)
-    const themeObserver = new MutationObserver(scheduleDraw)
-    observer.observe(section)
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    section.addEventListener('pointermove', onPointerMove, { passive: true })
-    section.addEventListener('pointerleave', onPointerLeave)
-    resize()
-
-    return () => {
-      observer.disconnect()
-      themeObserver.disconnect()
-      section.removeEventListener('pointermove', onPointerMove)
-      section.removeEventListener('pointerleave', onPointerLeave)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
-  }, [])
-
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,#000_0%,#000_68%,transparent_100%)]" />
+        <p className="rounded bg-[#04202E] px-2.5 py-1 font-mono text-[11px] tracking-wide text-[#98D5EE]">
+          QuickQuit · macOS shortcut
+        </p>
+      </div>
+    </div>
+  )
 }
 
 export default function Hero() {
   const [downloadState, setDownloadState] = useState('idle')
-  const resumePath = `${import.meta.env.BASE_URL}${encodeURIComponent(resumeFilename)}`
-  const magneticProjects = useMagnetic()
-  const magneticResume = useMagnetic()
-  const magneticContact = useMagnetic()
+  const [downloadError, setDownloadError] = useState('')
+  const resumePath = `${import.meta.env.BASE_URL}${encodeURIComponent(SITE.resumeFilename)}`
 
   const handleDownloadResume = async (event) => {
     event.preventDefault()
     if (downloadState === 'downloading') return
 
     setDownloadState('downloading')
+    setDownloadError('')
     try {
       const response = await fetch(resumePath)
-      if (!response.ok) throw new Error(`Resume download failed: ${response.status}`)
+      const contentType = response.headers.get('content-type') || ''
+      if (!response.ok || (!contentType.includes('pdf') && !contentType.includes('octet-stream'))) {
+        throw new Error('Résumé PDF could not be verified.')
+      }
 
-      const blobUrl = window.URL.createObjectURL(await response.blob())
-      const downloadLink = document.createElement('a')
-      downloadLink.href = blobUrl
-      downloadLink.download = resumeFilename
-      document.body.appendChild(downloadLink)
-      downloadLink.click()
-      downloadLink.remove()
+      const blob = await response.blob()
+      const header = await blob.slice(0, 5).text()
+      if (!header.startsWith('%PDF-')) {
+        throw new Error('Downloaded file is not a valid PDF.')
+      }
+
+      const blobUrl = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = blobUrl
+      link.download = SITE.resumeFilename
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
       window.URL.revokeObjectURL(blobUrl)
 
       setDownloadState('downloaded')
-      window.setTimeout(() => setDownloadState('idle'), 2000)
+      window.setTimeout(() => setDownloadState('idle'), 2400)
     } catch {
-      const downloadLink = document.createElement('a')
-      downloadLink.href = resumePath
-      downloadLink.download = resumeFilename
-      downloadLink.click()
       setDownloadState('idle')
+      setDownloadError('Could not download the PDF directly. Opening it in a new tab instead.')
+      window.open(resumePath, '_blank', 'noopener,noreferrer')
     }
   }
 
@@ -196,65 +113,100 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[var(--theme-background)] px-6 pb-12 pt-28 md:px-12 md:pb-16"
+      className="relative border-b border-[var(--divider)] bg-[var(--page)] pt-28 pb-16 md:pt-32 md:pb-24"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--theme-background)] via-[var(--theme-surface)] to-[var(--theme-background)]" />
-      <HeroGrid />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/4 h-72 w-72 rounded-full bg-[#CBA35C]/[0.06] blur-3xl" />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl -translate-y-9 gap-12 lg:-translate-y-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16">
-        <div>
-          <p className="mb-5 font-['var(--font-dm-mono)'] text-xs uppercase tracking-[.2em] text-[var(--theme-accent)]">
-            Software Developer
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:px-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-start lg:gap-14">
+        <div className="bg-[var(--page)]">
+          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-[var(--secondary)]">
+            <span aria-hidden="true" className="section-rule" />
+            <span>{SITE.roleLine}</span>
           </p>
-          <h1 id="hero-heading" className="font-['var(--font-cormorant)'] text-[clamp(3.5rem,9vw,7.5rem)] font-medium leading-[.86] tracking-[-.04em] text-[var(--theme-text)]">
-            Jayesh<br /><span className="italic text-[var(--theme-accent)]">Choudhary</span>
+
+          <h1
+            id="hero-heading"
+            className="mt-4 font-heading text-[clamp(3.25rem,7vw,5.75rem)] font-semibold leading-[0.94] tracking-[-0.03em] text-[var(--ink)]"
+          >
+            Jayesh <span className="italic text-[var(--link)]">Choudhary</span>
           </h1>
-          <p className="mt-6 font-['var(--font-cormorant)'] text-2xl font-medium text-[var(--theme-text)] md:text-3xl">
-            Software Developer | Java | Full-Stack Engineering
-          </p>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--theme-muted)] md:text-base">
-            Building software, exploring systems, and contributing to open source.
+
+          <p className="mt-6 max-w-xl text-base leading-7 text-[var(--ink)] md:text-lg md:leading-8">
+            I build web apps, backend systems and native Mac tools. I’m pursuing my MCA at PES University, and I contribute to open source. My work includes QuickQuit and a merged accessibility fix in Adobe React Spectrum.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a ref={magneticProjects.ref} href="#projects" className="inline-flex min-h-12 items-center gap-2 bg-[#CBA35C] px-5 py-3 font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider text-[var(--theme-text)] transition-colors hover:bg-[#d6b575] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]">
-              <span ref={magneticProjects.innerRef} className="inline-flex items-center gap-2">View Projects <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></span>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+            <a
+              href="#projects"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--action)] px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--action-ink)] transition-colors hover:bg-[var(--action-hover)]"
+            >
+              View projects
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
-            <a ref={magneticResume.ref} href={resumePath} download={resumeFilename} onClick={handleDownloadResume} aria-label="Download resume" className="inline-flex min-h-12 items-center gap-2 border border-[var(--theme-border)] px-5 py-3 font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider text-[var(--theme-text)] transition-colors hover:border-[#CBA35C] hover:text-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]">
-              <span ref={magneticResume.innerRef} className="inline-flex items-center gap-2">
-                {downloadState === 'downloading' ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : downloadState === 'downloaded' ? <Check aria-hidden="true" className="h-4 w-4" /> : <ArrowDown aria-hidden="true" className="h-4 w-4" />}
-                {downloadState === 'downloading' ? 'Preparing resume' : downloadState === 'downloaded' ? 'Resume downloaded' : 'Download Resume'}
-              </span>
+
+            <a
+              href={SITE.links.adobePr}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 font-mono text-xs font-medium tracking-wide text-[var(--link)] underline decoration-[var(--link)] underline-offset-4 transition-colors hover:text-[var(--link-hover)] hover:decoration-[var(--link-hover)]"
+            >
+              Read my Adobe PR
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
-            <a ref={magneticContact.ref} href="#contact" className="inline-flex min-h-12 items-center gap-2 border border-[var(--theme-border)] px-5 py-3 font-['var(--font-dm-mono)'] text-xs font-semibold uppercase tracking-wider text-[var(--theme-text)] transition-colors hover:border-[#CBA35C] hover:text-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]">
-              <span ref={magneticContact.innerRef} className="inline-flex items-center gap-2">Contact Me <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></span>
+
+            <a
+              href={resumePath}
+              download={SITE.resumeFilename}
+              onClick={handleDownloadResume}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 font-mono text-xs tracking-wide text-[var(--secondary)] transition-colors hover:text-[var(--ink)] hover:underline hover:underline-offset-4"
+            >
+              {downloadState === 'downloading' ? (
+                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+              ) : downloadState === 'downloaded' ? (
+                <Check aria-hidden="true" className="h-4 w-4 text-[var(--link)]" />
+              ) : (
+                <ArrowDown aria-hidden="true" className="h-4 w-4" />
+              )}
+              {downloadState === 'downloading'
+                ? 'Preparing PDF…'
+                : downloadState === 'downloaded'
+                  ? 'Résumé downloaded'
+                  : 'Download résumé'}
             </a>
           </div>
+
+          {downloadError && (
+            <p role="status" className="mt-3 font-mono text-xs text-[var(--secondary)]">
+              {downloadError}
+            </p>
+          )}
         </div>
 
-        <div className="pt-7 lg:py-3">
-          <p className="mb-3 font-['var(--font-dm-mono)'] text-[10px] uppercase tracking-[.2em] text-[var(--theme-accent)]">About Me</p>
-          <h2 className="mb-5 font-['var(--font-cormorant)'] text-3xl font-medium text-[var(--theme-text)] md:text-4xl">A bit about what I do</h2>
-          <div className="space-y-4 text-sm leading-6 text-[var(--theme-muted)]">
-            <p>I’m Jayesh Choudhary, a software developer interested in backend engineering, Java, and full-stack development.</p>
-            <p>I like building things, understanding how they work under the hood, and solving problems along the way. Most of my work involves building applications, working with APIs and databases, and exploring different areas of software engineering.</p>
-            <p>Outside of my own projects, I contribute to open-source software and enjoy building tools that solve practical problems. I’m currently pursuing my MCA at PES University.</p>
-          </div>
+        <div className="space-y-8">
+          <QuickQuitKeycaps />
 
-          <div className="mt-7 border-t border-[var(--theme-border)] pt-5">
-            <h3 className="mb-4 font-['var(--font-dm-mono)'] text-[10px] uppercase tracking-[.2em] text-[var(--theme-accent)]">Quick Highlights</h3>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {highlights.map((highlight) => (
-                <li key={highlight} className="flex items-center gap-3 text-sm text-[var(--theme-text)]">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#CBA35C]" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <aside
+            aria-label="About and availability"
+            className="border-t border-[var(--divider)] bg-[var(--page)] pt-6"
+          >
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--secondary)]">
+              About
+            </p>
+            <div className="mt-3 space-y-3 text-sm leading-6 text-[var(--secondary)] md:text-[15px] md:leading-7">
+              <p>
+                I like building tools for problems I run into. QuickQuit started with a small frustration at the end of the day. I wanted to close my Mac apps in one go and still get a chance to save my work. With JiluDB, I wanted to understand what happens between writing a document and reading it back after a restart.
+              </p>
+              <p>
+                I’m especially interested in backend engineering, distributed systems and fintech. Away from code, I shoot photos and edit video with PIXELS at PES University.
+              </p>
+            </div>
+
+            <div className="mt-5 border-t border-[var(--divider)] pt-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--secondary)]">
+                Availability
+              </p>
+              <p className="mt-1.5 text-sm leading-6 text-[var(--ink)]">{SITE.availability}</p>
+            </div>
+          </aside>
         </div>
-
       </div>
     </section>
   )
