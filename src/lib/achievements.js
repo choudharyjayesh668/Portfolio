@@ -7,13 +7,16 @@ export const ACHIEVEMENTS_CONFIG = [
   {
     id: 'machzero-2026',
     title: 'MachZero 2026',
-    issuer: '2nd place, software track · Team lead · ₹20,000 team prize',
+    achievement: '2nd Place',
+    issuer: 'Open-Source Hackathon · Software Track',
+    role: 'Team Lead',
+    summary: 'Nuxt and Biome team contributions',
     date: '2026',
     description:
-      'I led Team CHACHA at PES University’s open-source hackathon. We worked on a Markdown formatting bug in Biome and a public prefetch API for Nuxt. Our team placed second and won ₹20,000.',
+      'Led Team CHACHA at PES University’s open-source hackathon across Biome and Nuxt contributions.',
     longDescription:
       'Led Team CHACHA at PES University’s open-source hackathon, coordinating contributions across Biome and Nuxt. Both pull requests below are team contributions opened by teammates and are excluded from my personal PR totals.',
-    tags: ['Open Source', 'Team CHACHA', 'Biome', 'Nuxt'],
+    tags: ['Open Source', 'Software Track', 'Team CHACHA', 'Biome', 'Nuxt'],
     teamContributions: [
       {
         label: 'Biome #12999',
@@ -41,10 +44,13 @@ export const ACHIEVEMENTS_CONFIG = [
   {
     id: 'zerohour-hackathon',
     title: 'ZEROHOUR',
-    issuer: '2nd place, state-level cybersecurity hackathon · Team lead',
+    achievement: '2nd Place',
+    issuer: 'State-Level Cybersecurity Hackathon',
+    role: 'Team Lead',
+    summary: 'MITM detection project',
     date: '',
     description:
-      'I led a team that built a C/C++ tool to flag possible man-in-the-middle attacks by monitoring changes in TLS handshake fingerprints without decrypting traffic.',
+      'Led a team building a C/C++ tool to flag possible man-in-the-middle attacks in TLS connections without decrypting traffic.',
     longDescription:
       'State-level cybersecurity hackathon project analysing TLS handshake fingerprints in C/C++ with the Threshold Random Walk (TRW) algorithm to flag suspicious changes without decrypting traffic.',
     tags: ['C/C++', 'TLS', 'Cybersecurity'],
@@ -67,10 +73,13 @@ export const ACHIEVEMENTS_CONFIG = [
   {
     id: 'yugaantar-devforge',
     title: 'Yugaantar DevForge',
-    issuer: 'Top 8 of 130 teams · National level',
+    achievement: 'Top 8 out of 130 teams',
+    issuer: 'National-Level Hackathon',
+    role: 'Team Member',
+    summary: 'Monsoon Twin',
     date: '',
     description:
-      'Our team built Monsoon Twin for the Multiverse of Monsoon track. We used it to compare how changes in starting conditions affect simulated weather across India.',
+      'Built Monsoon Twin for the Multiverse of Monsoon track to compare how starting conditions affect simulated weather across India.',
     longDescription:
       'National-level hackathon project simulating a 32 × 36 weather grid over India across six meteorological variables for up to 14 days, comparing baseline and perturbed starting conditions.',
     tags: ['Python', 'PyTorch', 'Apple MLX', 'FastAPI'],
@@ -86,14 +95,17 @@ export const ACHIEVEMENTS_CONFIG = [
   },
   {
     id: 'pixels-community',
-    title: 'PIXELS · PES University',
-    issuer: 'Member & video editor',
+    title: 'PIXELS',
+    achievement: 'PES University',
+    issuer: 'Photography and visual media community',
+    role: 'Member and Video Editor',
+    summary: 'Video editing & visual storytelling',
     date: '',
     description:
-      'I’m a member and video editor in the university’s photography club. I work with other students on video edits and visual stories.',
+      'Member and video editor in PES University’s photography and visual media community.',
     longDescription:
-      'Member and video editor in PES University’s photography club, collaborating with students on video edits and visual stories.',
-    tags: ['Photography Club', 'Video Editing'],
+      'Member and video editor in PES University’s photography and visual media community, collaborating with students on video edits and visual stories.',
+    tags: ['Photography', 'Video Editing'],
     links: [
       { label: 'Club website', url: 'https://pixels.framer.photos', type: 'event' },
       { label: 'Instagram', url: 'https://www.instagram.com/pixels.pesu/', type: 'event' },

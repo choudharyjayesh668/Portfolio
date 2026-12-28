@@ -3,12 +3,7 @@ export function RepoIcon({ repo = '', className = 'h-4 w-4' }) {
 
   if (key.includes('adobe') || key.includes('react spectrum')) {
     return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className={`${className} shrink-0`}
-        fill="#EB1000"
-      >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className={`${className} shrink-0`} fill="#EB1000">
         <path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425h-3.71zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624z" />
       </svg>
     )
@@ -22,36 +17,34 @@ export function RepoIcon({ repo = '', className = 'h-4 w-4' }) {
     )
   }
 
-  if (key.includes('storybook')) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className={`${className} shrink-0`} fill="#FF4785">
-        <rect x="3" y="2" width="18" height="20" rx="2.5" />
-        <path
-          d="M15.4 6.7c-.2-.9-1.1-1.5-2.6-1.5-1.7 0-2.9.9-2.9 2.2 0 1.4 1.1 2 2.7 2.4 1.1.3 1.4.6 1.4 1.1 0 .6-.5 1-1.3 1-.9 0-1.4-.4-1.5-1.2l-2 .2c.2 1.8 1.5 2.8 3.6 2.8 2 0 3.3-1 3.3-2.5 0-1.4-1-2.1-2.6-2.5-1.2-.3-1.5-.6-1.5-1.1 0-.5.4-.8 1.1-.8.7 0 1.1.3 1.2 1l1.1-.1z"
-          fill="#FFFFFF"
-        />
-      </svg>
-    )
-  }
+  const monogram = key.includes('nxt')
+    ? { label: 'NX', bg: '#0F5E83', fg: '#E1F2FA' }
+    : key.includes('quickquit')
+      ? { label: 'QQ', bg: '#0A3C55', fg: '#E1F2FA' }
+      : key.includes('monsoon')
+        ? { label: 'MT', bg: '#1786B4', fg: '#FFFFFF' }
+        : key.includes('zerohour')
+          ? { label: 'ZH', bg: '#1E293B', fg: '#F0F7FA' }
+          : key.includes('j-drive')
+            ? { label: 'JD', bg: '#0F5E83', fg: '#FFFFFF' }
+            : key.includes('voltdex')
+              ? { label: 'VD', bg: '#04202E', fg: '#98D5EE' }
+              : key.includes('speakfree')
+                ? { label: 'SF', bg: '#102B3B', fg: '#E1F2FA' }
+                : key.includes('jiludb')
+                  ? { label: 'DB', bg: '#0A3C55', fg: '#98D5EE' }
+                  : key.includes('portfolio')
+                    ? { label: 'PF', bg: '#0F5E83', fg: '#FFFFFF' }
+                    : null
 
-  if (key.includes('checkstyle')) {
+  if (monogram) {
     return (
       <span
         aria-hidden="true"
-        className={`${className} inline-flex shrink-0 items-center justify-center rounded-[4px] bg-[#2D6A4F] font-mono text-[9px] font-medium text-white`}
+        className={`${className} inline-flex shrink-0 items-center justify-center rounded-[4px] font-mono text-[9px] font-medium leading-none`}
+        style={{ backgroundColor: monogram.bg, color: monogram.fg }}
       >
-        CS
-      </span>
-    )
-  }
-
-  if (key.includes('nxt')) {
-    return (
-      <span
-        aria-hidden="true"
-        className={`${className} inline-flex shrink-0 items-center justify-center rounded-[4px] bg-[#0F5E83] font-mono text-[9px] font-medium text-white`}
-      >
-        NX
+        {monogram.label}
       </span>
     )
   }
@@ -59,7 +52,7 @@ export function RepoIcon({ repo = '', className = 'h-4 w-4' }) {
   return (
     <span
       aria-hidden="true"
-      className={`${className} inline-flex shrink-0 items-center justify-center rounded-[4px] border border-[var(--divider)] bg-[var(--surface-secondary)] font-mono text-[9px] font-medium text-[var(--secondary)]`}
+      className={`${className} inline-flex shrink-0 items-center justify-center rounded-[4px] border border-[var(--divider)] bg-[var(--surface-secondary)] font-mono text-[9px] font-medium leading-none text-[var(--secondary)]`}
     >
       GH
     </span>

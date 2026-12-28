@@ -3,11 +3,12 @@ export const SNAPSHOT_DATE = '28 Dec 2026'
 export const SITE = {
   name: 'Jayesh Choudhary',
   roleLine: 'Bengaluru, India',
-  email: 'choudharyjayesh668@gmail.com',
+  email: 'choudharyjayesh@muse.ai',
   githubUsername: 'choudharyjayesh668',
   leetcodeUsername: 'Jayeshchoudhary9503',
   resumeFilename: 'Jayesh Choudhary Resume.pdf',
-  availability: 'Open to SWE internships & entry-level roles in Bengaluru (backend / full-stack).',
+  about:
+    'I build tools for problems I run into — QuickQuit for closing Mac apps without losing save prompts, and JiluDB for exploring how storage engines persist data to disk. I’m focused on backend engineering, distributed systems, and fintech, and I edit video with PIXELS at PES University.',
   links: {
     github: 'https://github.com/choudharyjayesh668',
     linkedin: 'https://www.linkedin.com/in/jayesh-choudhary-8b7201360/',
@@ -39,60 +40,7 @@ export const FEATURED_OPEN_SOURCE = {
   stack: ['React Aria Components', 'TypeScript', 'Jest'],
 }
 
-export const OPEN_SOURCE_ACTIVE = [
-  {
-    id: 'adobe-skills-1118',
-    repo: 'Adobe Skills',
-    prLabel: '#1118',
-    url: 'https://github.com/adobe/skills/pull/1118',
-    status: 'Open',
-    summary:
-      'Added a GitHub Actions job running five skipped Stardust browser test files with Playwright and pinned Chromium.',
-    localEvidence:
-      'Local runs: 5 browser test files and 13 runner tests passing. Upstream CI is tracked separately on GitHub.',
-  },
-  {
-    id: 'lightningcss-1474',
-    repo: 'Lightning CSS',
-    prLabel: '#1474',
-    url: 'https://github.com/parcel-bundler/lightningcss/pull/1474',
-    status: 'Open',
-    summary:
-      'Clarified parser docs for dropped declarations vs preserved unfamiliar values across website and TypeScript types.',
-  },
-  {
-    id: 'react-spectrum-11193',
-    repo: 'Adobe React Spectrum',
-    prLabel: '#11193',
-    url: 'https://github.com/adobe/react-spectrum/pull/11193',
-    status: 'Draft',
-    summary:
-      'Proposed pluggable speech recognizer API for PromptField while keeping built-in mic, keyboard, and transcript insertion.',
-    localEvidence:
-      'Optional createSpeechRecognizer factory (Web Speech default). Local runs: 171 AI component tests and 75 SSR tests passing.',
-  },
-]
-
-export const OPEN_SOURCE_COLLABORATIONS = [
-  {
-    id: 'nxtassignment-4',
-    repo: 'NXTAssignment',
-    prLabel: '#4',
-    url: 'https://github.com/MahimMehta05/NXTAssignment/pull/4',
-    status: 'Merged',
-    summary: 'Rejected repeat submissions early and preserved the original record.',
-  },
-  {
-    id: 'nxtassignment-1',
-    repo: 'NXTAssignment',
-    prLabel: '#1',
-    url: 'https://github.com/MahimMehta05/NXTAssignment/pull/1',
-    status: 'Merged',
-    summary: 'Added deadline, marks, and submission history status report.',
-  },
-]
-
-export const OPEN_SOURCE_ARCHIVE = [
+export const OPEN_SOURCE_ISSUES = [
   {
     id: 'rs-5279',
     label: 'React Spectrum #5279',
@@ -111,20 +59,6 @@ export const OPEN_SOURCE_ARCHIVE = [
     summary: 'Reproduced focus ring appearing after pointer selection in a Spectrum 2 menu.',
   },
   {
-    id: 'storybook-37744',
-    label: 'Storybook #37744',
-    url: 'https://github.com/storybookjs/storybook/pull/37744',
-    status: 'Closed without merge',
-    summary: 'Proposed resolving aliased story exports for Code panel source display.',
-  },
-  {
-    id: 'checkstyle-22504',
-    label: 'Checkstyle #22504',
-    url: 'https://github.com/checkstyle/checkstyle/pull/22504',
-    status: 'Closed without merge',
-    summary: 'Proposed XPath changes for misplaced comments on package-private declarations.',
-  },
-  {
     id: 'tastecode-2852',
     label: 'TasteCode #2852',
     url: 'https://github.com/Leonxlnx/tastecode/issues/2852',
@@ -134,6 +68,26 @@ export const OPEN_SOURCE_ARCHIVE = [
 ]
 
 export const PROJECTS = [
+  {
+    id: 'voltdex',
+    kind: 'voltdex',
+    label: 'Android catalogue',
+    title: 'VoltDex',
+    tagline: 'Offline electrical catalogue: “6 amp” matches “6A”, never “16A”.',
+    summary:
+      'Built for electrical retailers checking codes and reference prices offline without network delays.',
+    technicalChoice:
+      'SQLite FTS4 unit normalisation indexes exact rating tokens so substring matches do not leak 16A items.',
+    note: '6 queries averaged 3–4 ms (SQLite DB time only, Android emulator, 10,000 synthetic products). Demo prices.',
+    details: [
+      'Search by code, brand, or specification; filter by price and colour.',
+      'Favourites and product detail sharing.',
+    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'SQLite FTS4', 'Coil', 'DataStore'],
+    links: [
+      { label: 'Source', url: 'https://github.com/choudharyjayesh668/voltdex', primary: true },
+    ],
+  },
   {
     id: 'quickquit',
     kind: 'quickquit',
@@ -159,26 +113,6 @@ export const PROJECTS = [
       { label: 'Demo', url: 'https://www.quickquit.site/#demo' },
       { label: 'Source', url: 'https://github.com/choudharyjayesh668/QuickQuit' },
       { label: 'npm', url: 'https://www.npmjs.com/package/quickquit' },
-    ],
-  },
-  {
-    id: 'voltdex',
-    kind: 'voltdex',
-    label: 'Android catalogue',
-    title: 'VoltDex',
-    tagline: 'Offline electrical catalogue: “6 amp” matches “6A”, never “16A”.',
-    summary:
-      'Built for electrical retailers checking codes and reference prices offline without network delays.',
-    technicalChoice:
-      'SQLite FTS4 unit normalisation indexes exact rating tokens so substring matches do not leak 16A items.',
-    note: '6 queries averaged 3–4 ms (SQLite DB time only, Android emulator, 10,000 synthetic products). Demo prices.',
-    details: [
-      'Search by code, brand, or specification; filter by price and colour.',
-      'Favourites and product detail sharing.',
-    ],
-    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'SQLite FTS4', 'Coil', 'DataStore'],
-    links: [
-      { label: 'Source', url: 'https://github.com/choudharyjayesh668/voltdex', primary: true },
     ],
   },
   {
@@ -249,6 +183,27 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'zerohour',
+    kind: 'zerohour',
+    label: 'Cybersecurity',
+    title: 'ZEROHOUR',
+    tagline: 'Detects potential MITM attacks in TLS connections without decrypting traffic.',
+    summary:
+      'A network security tool that detects potential man-in-the-middle attacks in TLS connections without decrypting network traffic.',
+    technicalChoice:
+      'Monitors TLS handshake fingerprint changes and applies the Threshold Random Walk (TRW) algorithm to flag suspicious deviations.',
+    note: '2nd Place — State-Level Cybersecurity Hackathon · Team Lead',
+    details: [
+      'Role: Team Lead.',
+      'Achievement: 2nd Place — State-Level Cybersecurity Hackathon.',
+    ],
+    stack: ['C', 'C++', 'TLS', 'Network Security', 'TRW Algorithm'],
+    links: [
+      { label: 'Demo', url: 'https://zerohour-pi.vercel.app/', primary: true },
+      { label: 'Source', url: 'https://github.com/choudharyjayesh668/zerohour' },
+    ],
+  },
+  {
     id: 'jiludb',
     kind: 'jiludb',
     label: 'Document database',
@@ -269,30 +224,17 @@ export const PROJECTS = [
   },
 ]
 
-export const ARCHIVE_PROJECTS = [
-  { title: 'URL Shortener', url: 'https://github.com/choudharyjayesh668/url-shortner', summary: 'Express & MongoDB shortener with rate limiting.' },
-  { title: 'JWT Authentication Setup', url: 'https://github.com/choudharyjayesh668/JWT-Authentication-Setup', summary: 'Reusable Express 5 auth API with MongoDB.' },
-  { title: 'LogicVault', url: 'https://github.com/choudharyjayesh668/LogicVault', summary: 'Java problem-solving practice.' },
-  { title: 'Smart Task Management', url: 'https://github.com/choudharyjayesh668/Smart-Task-Management-System', summary: 'Java console task tracker.' },
-  { title: 'Java Contact Manager', url: 'https://github.com/choudharyjayesh668/Java-Contact-Manager', summary: 'Java CLI contact search and sorting.' },
-]
-
-export const CLIENT_WORK = [
-  { name: 'BillNest', summary: 'React & SQL billing, inventory, and quotations.' },
-  { name: 'Lakshmi Industries', summary: 'React, Express & MongoDB product website.' },
-]
-
 export const EXPERIENCE = [
   {
     role: 'Software Developer Intern',
     company: 'Glowish Technologies LLP',
-    period: 'Feb–Aug 2026',
+    period: 'February 2026 – August 2026',
     summary: 'Built React UIs connected to Java/Spring Boot REST APIs and PostgreSQL queries.',
   },
   {
     role: 'Freelance Software Developer',
     company: 'Independent',
-    period: 'Oct 2025–Jan 2026',
+    period: 'October 2025 – January 2026',
     summary: 'Built a React & SQL billing app generating PDF invoices and amount-synced UPI QR codes.',
   },
 ]
@@ -300,33 +242,23 @@ export const EXPERIENCE = [
 export const EDUCATION = [
   {
     degree: 'Master of Computer Applications',
-    institution: 'PES University, Ring Road Campus, Bengaluru',
-    period: '2026–2028 expected',
-    status: 'Pursuing',
+    institution: 'PES University',
+    sub: 'Ring Road Campus, Bengaluru',
+    period: '2026 – 2028 (Expected)',
+    status: 'Currently pursuing',
     current: true,
   },
   {
     degree: 'Bachelor of Computer Applications',
-    institution: 'OM Sai Degree College, Bangalore University',
-    period: '2023–June 2026',
+    institution: 'OM Sai Degree College',
+    sub: 'Bangalore University',
+    period: '2023 – 2026',
     status: 'Completed',
     current: false,
   },
 ]
 
-export const SKILL_GROUPS = [
-  { group: 'Web', items: 'JavaScript, TypeScript, React, React Router, HTML, CSS, Tailwind CSS, Vite' },
-  { group: 'Backend', items: 'Java, Spring Boot, Node.js, Express, REST APIs' },
-  { group: 'Databases', items: 'PostgreSQL, MongoDB, MySQL, SQLite' },
-  { group: 'Native apps', items: 'Swift, SwiftUI, AppKit, Kotlin, Jetpack Compose, Room' },
-  { group: 'Systems & modelling', items: 'C, C++, Python, NumPy, PyTorch, Apple MLX' },
-  { group: 'Testing & delivery', items: 'Jest, Storybook, Playwright, Git, GitHub Actions, Docker, npm, Bun' },
-  { group: 'Learning', items: 'DSA in C++, backend architecture, distributed systems' },
-]
-
 export const SNAPSHOT_STATS = {
   date: SNAPSHOT_DATE,
-  githubAll: { total: 21, merged: 15, open: 4, closedUnmerged: 2 },
-  githubExternal: { total: 8, merged: 3, openForReview: 2, draft: 1, closedUnmerged: 2 },
   leetcode: { total: 34, easy: 23, medium: 10, hard: 1 },
 }

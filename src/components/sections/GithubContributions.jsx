@@ -10,19 +10,19 @@ export default function GithubContributions() {
       aria-labelledby="coding-activity-heading"
       className="section-pad scroll-mt-[68px] border-b border-[var(--divider)] bg-[var(--page)]"
     >
-      <div className="section-wrap">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10">
         <h2 id="coding-activity-heading" className="section-heading">
           Coding activity
         </h2>
 
-        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <article
             aria-labelledby="github-card-heading"
-            className="editorial-card flex min-w-0 flex-col justify-between p-5"
+            className="editorial-card flex min-w-0 flex-col justify-between p-5 md:p-6"
           >
             <div>
               <div className="mb-4 flex items-baseline justify-between gap-2">
-                <h3 id="github-card-heading" className="font-heading text-[24px] font-semibold text-[var(--ink)]">
+                <h3 id="github-card-heading" className="font-heading text-[26px] font-semibold text-[var(--ink)]">
                   GitHub
                 </h3>
                 <a
@@ -36,17 +36,17 @@ export default function GithubContributions() {
               </div>
               <GithubPullRequestStats />
             </div>
-            <div className="mt-3 flex min-h-[124px] w-full items-end">
+            <div className="mt-4 flex w-full items-end">
               <GithubCalendarWrapper username={SITE.githubUsername} />
             </div>
           </article>
 
           <article
             aria-labelledby="leetcode-card-heading"
-            className="editorial-card flex min-w-0 flex-col justify-between p-5"
+            className="editorial-card flex min-w-0 flex-col justify-between p-5 md:p-6"
           >
             <div className="mb-4 flex items-baseline justify-between gap-2">
-              <h3 id="leetcode-card-heading" className="font-heading text-[24px] font-semibold text-[var(--ink)]">
+              <h3 id="leetcode-card-heading" className="font-heading text-[26px] font-semibold text-[var(--ink)]">
                 LeetCode
               </h3>
               <a

@@ -452,6 +452,46 @@ export function JiluDBVisual() {
   )
 }
 
+/* -------------------------------------------------------------------------- */
+/* ZEROHOUR — TLS handshake fingerprint monitoring schematic                  */
+/* -------------------------------------------------------------------------- */
+export function ZeroHourVisual() {
+  const flows = [
+    { host: 'tls-session #01', state: 'Stable', note: 'Baseline fingerprint' },
+    { host: 'tls-session #02', state: 'Stable', note: 'Matches TRW threshold' },
+    { host: 'tls-session #03', state: 'Alert', note: 'Fingerprint drift detected' },
+  ]
+  return (
+    <div className="rounded-xl border border-[var(--divider)] bg-[var(--surface-secondary)] p-4">
+      <p className="font-mono text-[12px] text-[var(--muted-ink)]">
+        Illustrative TLS handshake monitor · no traffic decryption
+      </p>
+      <ul className="mt-3 space-y-2">
+        {flows.map((flow) => (
+          <li
+            key={flow.host}
+            className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--divider)] bg-[var(--surface-primary)] px-3 py-2 font-mono text-[12px]"
+          >
+            <div>
+              <p className="font-medium text-[var(--ink)]">{flow.host}</p>
+              <p className="text-[11px] text-[var(--muted-ink)]">{flow.note}</p>
+            </div>
+            <span
+              className={`rounded-[6px] border px-2 py-0.5 text-[11px] font-medium ${
+                flow.state === 'Alert'
+                  ? 'border-[var(--status-closed-border)] bg-[var(--status-closed-bg)] text-[var(--status-closed-fg)]'
+                  : 'border-[var(--status-open-border)] bg-[var(--status-open-bg)] text-[var(--status-open-fg)]'
+              }`}
+            >
+              {flow.state}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function ProjectVisual({ kind }) {
   switch (kind) {
     case 'quickquit':
@@ -464,6 +504,8 @@ export function ProjectVisual({ kind }) {
       return <SpeakFreeVisual />
     case 'monsoon-twin':
       return <MonsoonTwinVisual />
+    case 'zerohour':
+      return <ZeroHourVisual />
     case 'jiludb':
       return <JiluDBVisual />
     default:

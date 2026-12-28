@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import {
   ArrowDownToLine,
   ArrowUpRight,
-  ChevronDown,
   FileText,
   Folder,
   Mic,
   Search,
+  ShieldAlert,
   Upload,
 } from 'lucide-react'
-import { ARCHIVE_PROJECTS, CLIENT_WORK, PROJECTS } from '@/lib/portfolioData'
+import { PROJECTS } from '@/lib/portfolioData'
 import { ProjectVisual } from '@/components/sections/ProjectVisuals'
 import DialogModal from '@/components/shared/DialogModal'
 
@@ -63,13 +63,50 @@ function formatDownloads(count) {
   return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 }
 
-/* Realistic miniature product previews (164px tall, NO repeated hero keyboard) */
 function ProductPreview({ kind, downloads }) {
+  if (kind === 'voltdex') {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-[164px] flex-col overflow-hidden rounded-[10px] border border-[var(--divider)] bg-[var(--surface-secondary)] p-3"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-1 items-center gap-1.5 rounded-[6px] border border-[var(--divider)] bg-[var(--surface-primary)] px-2.5 py-1.5 font-mono text-[12px] text-[var(--ink)]">
+            <Search className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>6 amp</span>
+          </div>
+          <span className="rounded-[5px] bg-[var(--surface-highlight)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--secondary)]">
+            Demo
+          </span>
+        </div>
+        <div className="mt-2.5 flex-1 space-y-1.5">
+          {[
+            { name: 'Modular 1-Way Switch', code: 'SW-6A-W', price: '₹85' },
+            { name: '3-Pin Socket Shutter', code: 'SK-6A-W', price: '₹145' },
+          ].map((item) => (
+            <div
+              key={item.code}
+              className="flex items-center justify-between rounded-[6px] border border-[var(--divider)] bg-[var(--surface-primary)] px-2.5 py-1.5"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-[12px] font-medium text-[var(--ink)]">{item.name}</p>
+                <p className="font-mono text-[11px] text-[var(--muted-ink)]">{item.code}</p>
+              </div>
+              <span className="shrink-0 font-mono text-[12px] font-medium tabular-nums text-[var(--accent)]">
+                {item.price}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
   if (kind === 'quickquit') {
     const rows = [
-      { app: 'Finder', kept: true, note: 'Always' },
-      { app: 'Calculator', kept: true, note: 'Keep Open' },
-      { app: 'Launch at login', kept: false, note: 'Optional' },
+      { app: 'Finder', kept: true },
+      { app: 'Calculator', kept: true },
+      { app: 'Launch at login', kept: false },
     ]
     return (
       <div
@@ -106,44 +143,6 @@ function ProductPreview({ kind, downloads }) {
               </div>
             ))}
           </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (kind === 'voltdex') {
-    return (
-      <div
-        aria-hidden="true"
-        className="flex h-[164px] flex-col overflow-hidden rounded-[10px] border border-[var(--divider)] bg-[var(--surface-secondary)] p-3"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-1 items-center gap-1.5 rounded-[6px] border border-[var(--divider)] bg-[var(--surface-primary)] px-2.5 py-1.5 font-mono text-[12px] text-[var(--ink)]">
-            <Search className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>6 amp</span>
-          </div>
-          <span className="rounded-[5px] bg-[var(--surface-highlight)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--secondary)]">
-            Demo
-          </span>
-        </div>
-        <div className="mt-2.5 flex-1 space-y-1.5">
-          {[
-            { name: 'Modular 1-Way Switch', code: 'SW-6A-W', price: '₹85' },
-            { name: '3-Pin Socket Shutter', code: 'SK-6A-W', price: '₹145' },
-          ].map((item) => (
-            <div
-              key={item.code}
-              className="flex items-center justify-between rounded-[6px] border border-[var(--divider)] bg-[var(--surface-primary)] px-2.5 py-1.5"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-[12px] font-medium text-[var(--ink)]">{item.name}</p>
-                <p className="font-mono text-[11px] text-[var(--muted-ink)]">{item.code}</p>
-              </div>
-              <span className="shrink-0 font-mono text-[12px] font-medium tabular-nums text-[var(--accent)]">
-                {item.price}
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     )
@@ -239,6 +238,34 @@ function ProductPreview({ kind, downloads }) {
     )
   }
 
+  if (kind === 'zerohour') {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-[164px] flex-col justify-between rounded-[10px] border border-[var(--divider)] bg-[#06141D] p-3 font-mono text-[12px]"
+      >
+        <div className="flex items-center justify-between text-[#B6CBD6]">
+          <span className="flex items-center gap-1.5">
+            <ShieldAlert className="h-3.5 w-3.5 text-[#4FB3DA]" />
+            TLS Monitor
+          </span>
+          <span className="text-[11px] text-[#90AAB9]">TRW</span>
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between rounded-[6px] bg-[#0B202D] px-2.5 py-1.5 text-[11px]">
+            <span className="text-[#B6CBD6]">session #01</span>
+            <span className="text-[#98EBB4]">Stable</span>
+          </div>
+          <div className="flex items-center justify-between rounded-[6px] bg-[#0B202D] px-2.5 py-1.5 text-[11px]">
+            <span className="text-[#B6CBD6]">session #03</span>
+            <span className="text-[#FCA5A5]">Drift alert</span>
+          </div>
+        </div>
+        <p className="text-[11px] text-[#90AAB9]">No traffic decryption</p>
+      </div>
+    )
+  }
+
   return (
     <div
       aria-hidden="true"
@@ -313,9 +340,8 @@ export default function Projects() {
           </button>
         </div>
 
-        {/* 3 balanced equal-height cards on desktop */}
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, idx) => (
             <article
               key={project.id}
               className="editorial-card editorial-card-hover flex h-full flex-col p-5"
@@ -324,7 +350,7 @@ export default function Projects() {
 
               <div className="mt-4 flex flex-1 flex-col">
                 <p className="font-mono text-[12px] text-[var(--muted-ink)]">
-                  {project.label}
+                  {String(idx + 1).padStart(2, '0')} · {project.label}
                 </p>
                 <h3 className="mt-1 font-heading text-[28px] font-semibold leading-[1.1] text-[var(--ink)]">
                   {project.title}
@@ -364,47 +390,6 @@ export default function Projects() {
             </article>
           ))}
         </div>
-
-        <details className="mt-5 pt-1">
-          <summary className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 font-sans text-[13px] font-medium text-[var(--secondary)] hover:text-[var(--ink)]">
-            <span>Archive &amp; client work ({ARCHIVE_PROJECTS.length + CLIENT_WORK.length})</span>
-            <ChevronDown
-              aria-hidden="true"
-              className="details-chevron h-4 w-4 transition-transform duration-200"
-            />
-          </summary>
-
-          <div className="mt-3 grid gap-5 lg:grid-cols-[1.45fr_0.55fr]">
-            <ul className="divide-y divide-[var(--divider)] rounded-[10px] border border-[var(--divider)] bg-[var(--surface-primary)] px-4">
-              {ARCHIVE_PROJECTS.map((item) => (
-                <li
-                  key={item.url}
-                  className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr] sm:items-baseline sm:gap-4"
-                >
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-sans text-[14px] font-medium text-[var(--link)] hover:underline"
-                  >
-                    {item.title}
-                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                  <span className="text-[14px] text-[var(--secondary)]">{item.summary}</span>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="divide-y divide-[var(--divider)] rounded-[10px] border border-[var(--divider)] bg-[var(--surface-primary)] px-4">
-              {CLIENT_WORK.map((item) => (
-                <li key={item.name} className="py-3">
-                  <p className="font-sans text-[14px] font-medium text-[var(--ink)]">{item.name}</p>
-                  <p className="mt-0.5 text-[14px] text-[var(--secondary)]">{item.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </details>
       </div>
 
       <DialogModal

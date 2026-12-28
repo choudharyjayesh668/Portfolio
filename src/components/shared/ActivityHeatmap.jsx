@@ -49,8 +49,8 @@ export default function ActivityHeatmap({ activities, platform, activityLabel, t
       ? 'inset 0 0 0 1px rgba(4, 32, 46, 0.08)'
       : 'inset 0 0 0 1px rgba(240, 247, 250, 0.05)'
 
-  // Keep cells legible (min 9px on mobile, scrolling horizontally with latest months shown first).
-  const blockGap = containerWidth >= 640 ? 2 : 2
+  // Expand cells proportionally to fill the widened desktop cards while staying scrollable on mobile.
+  const blockGap = containerWidth >= 520 ? 3 : 2
   const fittedSize =
     calendar.weeks.length && containerWidth
       ? Math.floor(
@@ -60,8 +60,8 @@ export default function ActivityHeatmap({ activities, platform, activityLabel, t
             (calendar.weeks.length - 1) * blockGap) /
             calendar.weeks.length,
         )
-      : 8
-  const blockSize = containerWidth < 460 ? 9 : Math.max(7, Math.min(11, fittedSize))
+      : 9
+  const blockSize = containerWidth < 460 ? 9 : Math.max(8, Math.min(13, fittedSize))
   const gridWidth =
     calendar.weeks.length * blockSize + Math.max(0, calendar.weeks.length - 1) * blockGap
 
