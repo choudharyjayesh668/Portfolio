@@ -75,89 +75,66 @@ export default function LeetCodeStats() {
     : SNAPSHOT_STATS.leetcode
   const hasActivity = result?.data?.activities?.some(({ count }) => count > 0)
   const sourceLabel = result
-    ? `Live cache · ${formatDate(result.fetchedAt)}`
-    : `Snapshot as of ${SNAPSHOT_STATS.date}`
+    ? `Cached ${formatDate(result.fetchedAt)}`
+    : `Snapshot ${SNAPSHOT_STATS.date}`
 
   return (
-    <div className="flex w-full flex-1 flex-col justify-between gap-5">
-      <div className="space-y-3">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <div className="flex w-full flex-1 flex-col justify-between gap-3">
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-4 gap-2.5">
           {[
-            ['Total solved', solved.total],
+            ['Total', solved.total],
             ['Easy', solved.easy],
             ['Medium', solved.medium],
             ['Hard', solved.hard],
           ].map(([label, value]) => (
             <div
               key={label}
-              className="rounded-lg border border-[var(--divider)] bg-[var(--page)] px-3 py-2.5 text-center"
+              className="rounded-[10px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-2 py-3 text-center"
             >
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--secondary)]">
-                {label}
-              </div>
-              <div className="mt-1 font-heading text-2xl font-semibold tabular-nums text-[var(--ink)]">
+              <div className="font-mono text-[12px] text-[var(--muted-ink)]">{label}</div>
+              <div className="mt-1 font-sans text-[28px] font-semibold leading-none tracking-tight tabular-nums text-[var(--ink)]">
                 {value}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="flex w-full justify-start overflow-x-auto py-1">
-          {result?.data?.activities && hasActivity ? (
-            <ActivityHeatmap activities={result.data.activities} platform="leetcode" activityLabel="submissions" />
-          ) : loading && !result ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className="flex min-h-[120px] w-full items-center justify-center rounded-lg border border-dashed border-[var(--theme-border)] px-4 text-center font-mono text-xs text-[var(--theme-muted)]"
-            >
-              Loading live LeetCode activity…
-            </div>
-          ) : (
-            <div
-              role="status"
-              className="flex min-h-[120px] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--theme-border)] px-4 text-center"
-            >
-              <p className="text-sm text-[var(--theme-muted)]">
-                {hasActivity === false
-                  ? 'No LeetCode submissions recorded in the past 12 months.'
-                  : 'Live LeetCode heatmap is unavailable right now. Problem counts above use the dated snapshot.'}
-              </p>
-              <div className="flex items-center gap-4 font-mono text-xs">
-                <button
-                  type="button"
-                  onClick={() => setRetryKey((key) => key + 1)}
-                  className="text-[var(--theme-accent)] hover:underline"
-                >
-                  Retry
-                </button>
-                <a
-                  href={SITE.links.leetcode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--theme-accent)] hover:underline"
-                >
-                  Open LeetCode profile ↗
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
+        <p className="font-mono text-[12px] text-[var(--muted-ink)]">
+          {error && result ? 'Showing cached data' : sourceLabel}
+        </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--theme-border)] pt-3 font-mono text-[11px] text-[var(--theme-muted)]">
-        <span className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--decor)]" />
-          {error && result ? 'Showing cached data' : sourceLabel}
-        </span>
-        <a
-          href={SITE.links.leetcode}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[var(--theme-accent)] hover:underline"
-        >
-          leetcode.com/u/{username} ↗
-        </a>
+      <div className="flex min-h-[124px] w-full items-end">
+        {result?.data?.activities && hasActivity ? (
+          <ActivityHeatmap activities={result.data.activities} platform="leetcode" activityLabel="submissions" />
+        ) : loading && !result ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-[112px] w-full items-center justify-center rounded-[10px] border border-dashed border-[var(--divider)] px-4 text-center font-mono text-[12px] text-[var(--muted-ink)]"
+          >
+            Loading LeetCode activity…
+          </div>
+        ) : (
+          <div
+            role="status"
+            className="flex min-h-[112px] w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[var(--divider)] px-4 text-center"
+          >
+            <p className="text-[13px] text-[var(--secondary)]">
+              {hasActivity === false
+                ? 'No submissions in the last 12 months.'
+                : 'Live heatmap unavailable — showing dated counts.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryKey((key) => key + 1)}
+              className="font-mono text-[12px] text-[var(--link)] hover:underline"
+            >
+              Retry
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

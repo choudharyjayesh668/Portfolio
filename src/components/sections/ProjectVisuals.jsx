@@ -27,8 +27,8 @@ export function QuickQuitVisual() {
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--theme-accent)]">
             Interactive simulation
           </p>
-          <p className="mt-0.5 text-xs text-[var(--theme-muted)]">
-            Click below — does not capture your keyboard.
+          <p className="mt-0.5 text-xs text-[var(--secondary)]">
+            Simulated — does not capture your keyboard.
           </p>
         </div>
 
@@ -411,8 +411,8 @@ export function MonsoonTwinVisual() {
           />
         ))}
       </div>
-      <p className="mt-2 font-mono text-[10px] text-[var(--theme-muted)]">
-        Illustrative diagram — not live meteorological output.
+      <p className="mt-2 font-mono text-[10px] text-[var(--secondary)]">
+        Illustrative diagram.
       </p>
     </div>
   )

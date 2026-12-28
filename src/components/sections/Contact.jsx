@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Mail, PenSquare } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import DialogModal from '@/components/shared/DialogModal'
 import { SITE } from '@/lib/portfolioData'
 
 const contactSchema = z.object({
@@ -13,14 +14,9 @@ const contactSchema = z.object({
   message: z.string().min(10, 'Write at least 10 characters.'),
 })
 
-const PRIMARY_LINKS = [
-  { label: 'LinkedIn', href: SITE.links.linkedin },
-  { label: 'GitHub', href: SITE.links.github },
-  { label: 'LeetCode', href: SITE.links.leetcode },
-]
-
 export default function Contact() {
   const [copied, setCopied] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const [helperNote, setHelperNote] = useState('')
 
   const {
@@ -37,7 +33,7 @@ export default function Contact() {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      setHelperNote('Select and copy the email address manually.')
+      setHelperNote('Copy the address manually.')
     }
   }
 
@@ -46,9 +42,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Hi Jayesh,\n\nName: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,
     )
-    setHelperNote(
-      'Your email app should open with this draft. If nothing happened, email choudharyjayesh668@gmail.com directly.',
-    )
+    setHelperNote('Email app opened with draft.')
     window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`
   }
 
@@ -56,40 +50,52 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 bg-[var(--theme-surface)] py-16 md:py-24"
+      className="section-pad scroll-mt-[68px] bg-[var(--surface-secondary)]"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
-        <div>
-          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--secondary)]">
-            <span aria-hidden="true" className="section-rule" />
-            <span>Contact</span>
-          </p>
-          <h2
-            id="contact-heading"
-            className="mt-2 font-heading text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1.06] tracking-tight text-[var(--theme-text)]"
-          >
-            Let’s work together
-          </h2>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[var(--theme-muted)] md:text-[15px]">
-            I’m looking for software engineering internships and entry-level roles. If you have a role in mind or want to build something together, I’d love to hear from you.
-          </p>
-
-          <div className="mt-7 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card)] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--theme-muted)]">
-              Email
+      <div className="section-wrap">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center md:gap-10">
+          <div>
+            <h2 id="contact-heading" className="section-heading">
+              Let’s work together.
+            </h2>
+            <p className="mt-2 max-w-[46ch] text-[15px] leading-[1.6] text-[var(--secondary)]">
+              Open to software engineering internships and entry-level roles in Bengaluru.
             </p>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
-              <span className="select-all break-all font-mono text-sm font-medium text-[var(--theme-text)]">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium">
+              <a
+                href={SITE.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1 text-[var(--link)] underline decoration-[var(--link)]/55 underline-offset-4 hover:text-[var(--link-hover)]"
+              >
+                LinkedIn
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <a
+                href={SITE.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1 text-[var(--link)] underline decoration-[var(--link)]/55 underline-offset-4 hover:text-[var(--link-hover)]"
+              >
+                GitHub
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <div className="editorial-card p-5 md:min-w-[360px]">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <span className="select-all break-all font-mono text-[13px] font-medium text-[var(--ink)]">
                 {SITE.email}
               </span>
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-[var(--theme-border)] px-3 py-1.5 font-mono text-[11px] text-[var(--theme-text)] transition-colors hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
+                className="tactile inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[8px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-3 py-1 font-sans text-[13px] font-medium text-[var(--ink)] hover:border-[var(--control-border)]"
               >
                 {copied ? (
                   <>
-                    <Check aria-hidden="true" className="h-3.5 w-3.5 text-[var(--link)]" />
+                    <Check aria-hidden="true" className="h-3.5 w-3.5 text-[var(--status-open-fg)]" />
                     Copied
                   </>
                 ) : (
@@ -100,133 +106,122 @@ export default function Contact() {
                 )}
               </button>
             </div>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-md bg-[var(--theme-accent-fill)] px-4 py-2 font-mono text-xs font-medium text-[var(--theme-accent-ink)] transition-colors hover:bg-[var(--theme-accent-fill-hover)]"
-            >
-              <Mail aria-hidden="true" className="h-3.5 w-3.5" />
-              Open email app
-            </a>
-          </div>
 
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
-            {PRIMARY_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1 text-[var(--theme-text)] underline decoration-[var(--theme-border)] underline-offset-4 transition-colors hover:text-[var(--theme-accent)] hover:decoration-[var(--theme-accent)]"
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setHelperNote('')
+                  setIsModalOpen(true)
+                }}
+                className="tactile inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[var(--action)] px-4 py-2 font-sans text-[14px] font-medium text-[var(--action-ink)] hover:bg-[var(--action-hover)]"
               >
-                {link.label}
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                <PenSquare aria-hidden="true" className="h-4 w-4" />
+                Write a message
+              </button>
+
+              <a
+                href={`mailto:${SITE.email}`}
+                className="tactile inline-flex min-h-11 items-center gap-1.5 rounded-[8px] border border-[var(--control-border)] bg-[var(--surface-primary)] px-4 py-2 font-sans text-[14px] font-medium text-[var(--ink)] hover:bg-[var(--surface-secondary)]"
+              >
+                <Mail aria-hidden="true" className="h-4 w-4" />
+                Open email app
               </a>
-            ))}
+            </div>
           </div>
         </div>
+      </div>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-          className="rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card)] p-6 md:p-8"
-        >
-          <h3 className="font-heading text-2xl font-semibold text-[var(--theme-text)]">
-            Draft an email
-          </h3>
-          <p className="mt-1 text-xs text-[var(--theme-muted)]">
-            Submitting opens your default email app with these fields pre-filled.
-          </p>
-
-          <div className="mt-6 space-y-5">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-muted)]"
-                >
-                  Name
-                </label>
-                <Input
-                  id="contact-name"
-                  {...register('name')}
-                  autoComplete="name"
-                  placeholder="Your name"
-                  aria-invalid={Boolean(errors.name)}
-                  className="h-11 rounded-md border-[var(--control-border)] bg-[var(--page)] text-sm text-[var(--ink)] placeholder:text-[var(--secondary)]"
-                />
-                {errors.name && (
-                  <p className="mt-1.5 font-mono text-[11px] font-medium text-[var(--ink)] underline decoration-[var(--control-border)] underline-offset-2">
-                    {errors.name.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-muted)]"
-                >
-                  Email
-                </label>
-                <Input
-                  id="contact-email"
-                  type="email"
-                  {...register('email')}
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  aria-invalid={Boolean(errors.email)}
-                  className="h-11 rounded-md border-[var(--control-border)] bg-[var(--page)] text-sm text-[var(--ink)] placeholder:text-[var(--secondary)]"
-                />
-                {errors.email && (
-                  <p className="mt-1.5 font-mono text-[11px] font-medium text-[var(--ink)] underline decoration-[var(--control-border)] underline-offset-2">
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div>
+      <DialogModal
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Draft an email"
+      >
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-1.5">
               <label
-                htmlFor="contact-message"
-                className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-muted)]"
+                htmlFor="contact-name"
+                className="font-sans text-[13px] font-medium text-[var(--ink)]"
               >
-                Message
+                Name
               </label>
-              <Textarea
-                id="contact-message"
-                {...register('message')}
-                rows={4}
-                placeholder="Tell me about the role or project…"
-                aria-invalid={Boolean(errors.message)}
-                className="resize-y rounded-md border-[var(--control-border)] bg-[var(--page)] text-sm text-[var(--ink)] placeholder:text-[var(--secondary)]"
+              <Input
+                id="contact-name"
+                {...register('name')}
+                autoComplete="name"
+                placeholder="Your name"
+                aria-invalid={Boolean(errors.name)}
+                className="h-11 rounded-[8px] border-[var(--control-border)] bg-[var(--page)] text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-ink)]"
               />
-              {errors.message && (
-                <p className="mt-1.5 font-mono text-[11px] font-medium text-[var(--ink)] underline decoration-[var(--control-border)] underline-offset-2">
-                  {errors.message.message}
+              {errors.name && (
+                <p className="font-mono text-[12px] text-[var(--status-closed-fg)]">
+                  {errors.name.message}
                 </p>
               )}
             </div>
 
-            <button
-              type="submit"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-[var(--theme-accent-fill)] px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--theme-accent-ink)] transition-colors hover:bg-[var(--theme-accent-fill-hover)] sm:w-auto"
-            >
-              <Mail aria-hidden="true" className="h-4 w-4" />
-              Open email app
-            </button>
-
-            {helperNote && (
-              <p
-                role="status"
-                aria-live="polite"
-                className="rounded-md border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2.5 text-xs leading-5 text-[var(--theme-muted)]"
+            <div className="grid gap-1.5">
+              <label
+                htmlFor="contact-email"
+                className="font-sans text-[13px] font-medium text-[var(--ink)]"
               >
-                {helperNote}
+                Email
+              </label>
+              <Input
+                id="contact-email"
+                type="email"
+                {...register('email')}
+                autoComplete="email"
+                placeholder="you@example.com"
+                aria-invalid={Boolean(errors.email)}
+                className="h-11 rounded-[8px] border-[var(--control-border)] bg-[var(--page)] text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-ink)]"
+              />
+              {errors.email && (
+                <p className="font-mono text-[12px] text-[var(--status-closed-fg)]">
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid gap-1.5">
+            <label
+              htmlFor="contact-message"
+              className="font-sans text-[13px] font-medium text-[var(--ink)]"
+            >
+              Message
+            </label>
+            <Textarea
+              id="contact-message"
+              {...register('message')}
+              rows={4}
+              placeholder="Role or project details…"
+              aria-invalid={Boolean(errors.message)}
+              className="resize-y rounded-[8px] border-[var(--control-border)] bg-[var(--page)] text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-ink)]"
+            />
+            {errors.message && (
+              <p className="font-mono text-[12px] text-[var(--status-closed-fg)]">
+                {errors.message.message}
               </p>
             )}
           </div>
+
+          <button
+            type="submit"
+            className="tactile inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[var(--action)] px-5 py-2.5 font-sans text-[14px] font-medium text-[var(--action-ink)] hover:bg-[var(--action-hover)]"
+          >
+            <Mail aria-hidden="true" className="h-4 w-4" />
+            Open email app
+          </button>
+
+          {helperNote && (
+            <p role="status" aria-live="polite" className="font-mono text-[12px] text-[var(--secondary)]">
+              {helperNote}
+            </p>
+          )}
         </form>
-      </div>
+      </DialogModal>
     </section>
   )
 }

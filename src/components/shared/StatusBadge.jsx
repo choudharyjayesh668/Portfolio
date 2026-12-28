@@ -11,62 +11,64 @@ const STATUS_META = {
   Merged: {
     Icon: GitMerge,
     style: {
-      backgroundColor: 'var(--theme-status-merged-bg)',
-      color: 'var(--theme-status-merged-fg)',
-      borderColor: 'var(--theme-status-merged-border)',
+      backgroundColor: 'var(--status-merged-bg)',
+      color: 'var(--status-merged-fg)',
+      borderColor: 'var(--status-merged-border)',
     },
   },
   Open: {
     Icon: GitPullRequest,
     style: {
-      backgroundColor: 'var(--theme-status-open-bg)',
-      color: 'var(--theme-status-open-fg)',
-      borderColor: 'var(--theme-status-open-border)',
+      backgroundColor: 'var(--status-open-bg)',
+      color: 'var(--status-open-fg)',
+      borderColor: 'var(--status-open-border)',
     },
   },
   Draft: {
     Icon: GitPullRequestDraft,
     style: {
-      backgroundColor: 'var(--theme-status-muted-bg)',
-      color: 'var(--theme-status-muted-fg)',
-      borderColor: 'var(--theme-status-muted-border)',
+      backgroundColor: 'var(--status-draft-bg)',
+      color: 'var(--status-draft-fg)',
+      borderColor: 'var(--status-draft-border)',
     },
   },
   'Closed without merge': {
     Icon: XCircle,
+    label: 'Closed',
     style: {
-      backgroundColor: 'var(--theme-status-muted-bg)',
-      color: 'var(--theme-status-muted-fg)',
-      borderColor: 'var(--theme-status-muted-border)',
+      backgroundColor: 'var(--status-closed-bg)',
+      color: 'var(--status-closed-fg)',
+      borderColor: 'var(--status-closed-border)',
     },
   },
   Reproduction: {
     Icon: Bug,
     style: {
-      backgroundColor: 'var(--theme-status-muted-bg)',
-      color: 'var(--theme-status-muted-fg)',
-      borderColor: 'var(--theme-status-muted-border)',
+      backgroundColor: 'var(--status-repro-bg)',
+      color: 'var(--status-repro-fg)',
+      borderColor: 'var(--status-repro-border)',
     },
   },
   'Proposal only': {
     Icon: Lightbulb,
+    label: 'Proposal',
     style: {
-      backgroundColor: 'var(--theme-status-muted-bg)',
-      color: 'var(--theme-status-muted-fg)',
-      borderColor: 'var(--theme-status-muted-border)',
+      backgroundColor: 'var(--status-repro-bg)',
+      color: 'var(--status-repro-fg)',
+      borderColor: 'var(--status-repro-border)',
     },
   },
 }
 
 export default function StatusBadge({ status }) {
-  const { Icon, style } = STATUS_META[status] || STATUS_META.Draft
+  const { Icon, style, label } = STATUS_META[status] || STATUS_META.Draft
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide"
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[6px] border px-2 py-0.5 font-mono text-[12px] font-medium leading-5"
       style={style}
     >
-      <Icon aria-hidden="true" className="h-3 w-3 shrink-0" />
-      <span>{status}</span>
+      <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+      <span>{label || status}</span>
     </span>
   )
 }

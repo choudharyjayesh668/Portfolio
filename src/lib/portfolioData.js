@@ -2,13 +2,12 @@ export const SNAPSHOT_DATE = '28 Dec 2026'
 
 export const SITE = {
   name: 'Jayesh Choudhary',
-  roleLine: 'Software developer · Bengaluru, India',
+  roleLine: 'Bengaluru, India',
   email: 'choudharyjayesh668@gmail.com',
   githubUsername: 'choudharyjayesh668',
   leetcodeUsername: 'Jayeshchoudhary9503',
   resumeFilename: 'Jayesh Choudhary Resume.pdf',
-  availability:
-    'I’m open to software engineering internships and entry-level roles in Bengaluru, especially in backend and full-stack development.',
+  availability: 'Open to SWE internships & entry-level roles in Bengaluru (backend / full-stack).',
   links: {
     github: 'https://github.com/choudharyjayesh668',
     linkedin: 'https://www.linkedin.com/in/jayesh-choudhary-8b7201360/',
@@ -34,10 +33,10 @@ export const FEATURED_OPEN_SOURCE = {
   status: 'Merged',
   title: 'Keeping custom inputs accessible',
   problem:
-    'A custom text or search field could lose its accessible name because its label sat outside the React context it needed. Popovers and tooltips had a related problem with arrow positioning.',
+    'Custom TextField and SearchField labels sat outside React context and lost their accessible names; Popover and Tooltip arrows mispositioned.',
   solution:
-    'I moved the context providers around the custom render roots in TextField, SearchField, Popover and Tooltip. I added regression tests, including a browser check that clicks a label, verifies focus and types into the field.',
-  stack: ['React Aria Components', 'TypeScript', 'Jest', 'Browser testing'],
+    'Moved context providers around custom render roots and added regression and browser focus tests.',
+  stack: ['React Aria Components', 'TypeScript', 'Jest'],
 }
 
 export const OPEN_SOURCE_ACTIVE = [
@@ -48,9 +47,9 @@ export const OPEN_SOURCE_ACTIVE = [
     url: 'https://github.com/adobe/skills/pull/1118',
     status: 'Open',
     summary:
-      'I added a dedicated GitHub Actions job for five Stardust browser test files that the existing CI setup skipped. It runs Playwright and Chromium with pinned dependencies.',
+      'Added a GitHub Actions job running five skipped Stardust browser test files with Playwright and pinned Chromium.',
     localEvidence:
-      'Local test evidence reported in the PR: 5 browser test files and 13 runner tests passing locally. Upstream CI status is tracked separately on GitHub.',
+      'Local runs: 5 browser test files and 13 runner tests passing. Upstream CI is tracked separately on GitHub.',
   },
   {
     id: 'lightningcss-1474',
@@ -59,7 +58,7 @@ export const OPEN_SOURCE_ACTIVE = [
     url: 'https://github.com/parcel-bundler/lightningcss/pull/1474',
     status: 'Open',
     summary:
-      'I clarified when the parser drops a declaration with a warning and when it preserves an unfamiliar value. The changes cover the website and TypeScript docs.',
+      'Clarified parser docs for dropped declarations vs preserved unfamiliar values across website and TypeScript types.',
   },
   {
     id: 'react-spectrum-11193',
@@ -68,9 +67,9 @@ export const OPEN_SOURCE_ACTIVE = [
     url: 'https://github.com/adobe/react-spectrum/pull/11193',
     status: 'Draft',
     summary:
-      'I proposed an API that lets apps plug their own speech recognizer into the prompt field while keeping the built-in microphone button, keyboard controls and transcript insertion.',
+      'Proposed pluggable speech recognizer API for PromptField while keeping built-in mic, keyboard, and transcript insertion.',
     localEvidence:
-      'Draft uses an optional createSpeechRecognizer factory with Web Speech as the default. Tested interim and final transcripts, cursor position and controlled inputs. Local test evidence reported in the PR: 171 AI component tests and 75 server-rendering tests passing locally.',
+      'Optional createSpeechRecognizer factory (Web Speech default). Local runs: 171 AI component tests and 75 SSR tests passing.',
   },
 ]
 
@@ -81,8 +80,7 @@ export const OPEN_SOURCE_COLLABORATIONS = [
     prLabel: '#4',
     url: 'https://github.com/MahimMehta05/NXTAssignment/pull/4',
     status: 'Merged',
-    summary:
-      'I added a check that rejects repeat submissions before asking for a timestamp and keeps the original record intact.',
+    summary: 'Rejected repeat submissions early and preserved the original record.',
   },
   {
     id: 'nxtassignment-1',
@@ -90,7 +88,7 @@ export const OPEN_SOURCE_COLLABORATIONS = [
     prLabel: '#1',
     url: 'https://github.com/MahimMehta05/NXTAssignment/pull/1',
     status: 'Merged',
-    summary: 'I added a status report for deadlines, marks and submission history.',
+    summary: 'Added deadline, marks, and submission history status report.',
   },
 ]
 
@@ -99,43 +97,39 @@ export const OPEN_SOURCE_ARCHIVE = [
     id: 'rs-5279',
     label: 'React Spectrum #5279',
     url: 'https://github.com/adobe/react-spectrum/issues/5279#issuecomment-7903897143',
-    secondaryLabel: 'Storybook reproduction',
+    secondaryLabel: 'Storybook repro',
     secondaryUrl:
       'https://github.com/choudharyjayesh668/react-spectrum/blob/283e3052e20c6d035de7328bfff75e9d86536567/packages/react-aria-components/stories/GridList.stories.tsx#L252-L309',
     status: 'Reproduction',
-    summary:
-      'Compared two GridList drag modes. The default mode lost hover and press feedback on the drag button. Reordering worked in both.',
+    summary: 'Compared two GridList drag modes; default mode lost drag button hover and press feedback.',
   },
   {
     id: 'rs-9630',
     label: 'React Spectrum #9630',
     url: 'https://github.com/adobe/react-spectrum/issues/9630#issuecomment-8086684610',
     status: 'Reproduction',
-    summary:
-      'Reproduced a focus ring appearing after a pointer selection in a Spectrum 2 menu.',
+    summary: 'Reproduced focus ring appearing after pointer selection in a Spectrum 2 menu.',
   },
   {
     id: 'storybook-37744',
     label: 'Storybook #37744',
     url: 'https://github.com/storybookjs/storybook/pull/37744',
     status: 'Closed without merge',
-    summary:
-      'Proposed resolving aliased story exports so the Code panel could display the function source.',
+    summary: 'Proposed resolving aliased story exports for Code panel source display.',
   },
   {
     id: 'checkstyle-22504',
     label: 'Checkstyle #22504',
     url: 'https://github.com/checkstyle/checkstyle/pull/22504',
     status: 'Closed without merge',
-    summary:
-      'Investigated misplaced comments on declarations without explicit access modifiers and proposed XPath rule changes.',
+    summary: 'Proposed XPath changes for misplaced comments on package-private declarations.',
   },
   {
     id: 'tastecode-2852',
     label: 'TasteCode #2852',
     url: 'https://github.com/Leonxlnx/tastecode/issues/2852',
     status: 'Proposal only',
-    summary: 'Filed a feature request for an integrated editor.',
+    summary: 'Requested an integrated editor.',
   },
 ]
 
@@ -143,35 +137,26 @@ export const PROJECTS = [
   {
     id: 'quickquit',
     kind: 'quickquit',
-    label: 'Native macOS utility',
+    label: 'macOS utility',
     title: 'QuickQuit',
-    tagline: 'One shortcut to quit your apps and keep your save prompts.',
+    tagline: 'Quit open Dock apps with Control + Shift + Q while keeping save prompts.',
     summary:
-      'I built a Mac utility that asks open Dock apps to quit with Control + Shift + Q. Each app can still ask you to save your work. Finder stays open, and you can add exceptions to a Keep Open list.',
+      'Finder stays open and exceptions live in a Keep Open list. Published on npm with automated GitHub Actions releases.',
     technicalChoice:
-      'Uses standard macOS quit events so unsaved-document prompts behave normally rather than force-terminating processes.',
+      'Sends standard macOS quit events instead of force-terminating processes, preserving unsaved-document prompts.',
     details: [
-      'Supports macOS 13+ with optional LaunchAgent startup at login.',
-      'Published the installer on npm and automated releases with GitHub Actions.',
+      'macOS 13+ with optional LaunchAgent startup at login.',
+      'npm CLI installer and automated releases.',
     ],
     extraLinks: [
-      {
-        label: 'Background app exclusions & Quick Look (#31)',
-        url: 'https://github.com/choudharyjayesh668/QuickQuit/pull/31',
-      },
-      {
-        label: 'Settings crash fix (#33)',
-        url: 'https://github.com/choudharyjayesh668/QuickQuit/pull/33',
-      },
-      {
-        label: 'Companion website repository',
-        url: 'https://github.com/choudharyjayesh668/QuickQuit-Website',
-      },
+      { label: 'Quick Look & exclusions (#31)', url: 'https://github.com/choudharyjayesh668/QuickQuit/pull/31' },
+      { label: 'Settings crash fix (#33)', url: 'https://github.com/choudharyjayesh668/QuickQuit/pull/33' },
+      { label: 'Website repo', url: 'https://github.com/choudharyjayesh668/QuickQuit-Website' },
     ],
     stack: ['Swift', 'SwiftUI', 'AppKit', 'Node.js', 'Bun', 'GitHub Actions'],
     links: [
       { label: 'Website', url: 'https://www.quickquit.site/', primary: true },
-      { label: 'Watch the demo', url: 'https://www.quickquit.site/#demo' },
+      { label: 'Demo', url: 'https://www.quickquit.site/#demo' },
       { label: 'Source', url: 'https://github.com/choudharyjayesh668/QuickQuit' },
       { label: 'npm', url: 'https://www.npmjs.com/package/quickquit' },
     ],
@@ -179,45 +164,40 @@ export const PROJECTS = [
   {
     id: 'voltdex',
     kind: 'voltdex',
-    label: 'Offline Android catalogue',
+    label: 'Android catalogue',
     title: 'VoltDex',
-    tagline: 'Find a 6A switch without getting 16A results.',
+    tagline: 'Offline electrical catalogue: “6 amp” matches “6A”, never “16A”.',
     summary:
-      'I built VoltDex for electrical retailers who need to check a product code or reference price while a customer waits. The catalogue works offline. A search for “6 amp” also finds “6A”, while “16A” stays separate.',
+      'Built for electrical retailers checking codes and reference prices offline without network delays.',
     technicalChoice:
-      'SQLite FTS4 with unit normalisation indexes “6 amp” and “6A” as exact rating tokens so substring matches do not leak 16A items.',
-    note:
-      'Six example queries took 3–4 ms each in a SQLite benchmark on one Android emulator with 10,000 synthetic products (database time only). Demonstration prices.',
+      'SQLite FTS4 unit normalisation indexes exact rating tokens so substring matches do not leak 16A items.',
+    note: '6 queries averaged 3–4 ms (SQLite DB time only, Android emulator, 10,000 synthetic products). Demo prices.',
     details: [
-      'Search by product code, brand or specification without network access.',
-      'Filter by price and colour, save favourites and share product details.',
+      'Search by code, brand, or specification; filter by price and colour.',
+      'Favourites and product detail sharing.',
     ],
     stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'SQLite FTS4', 'Coil', 'DataStore'],
     links: [
-      {
-        label: 'Android source & benchmark',
-        url: 'https://github.com/choudharyjayesh668/voltdex',
-        primary: true,
-      },
+      { label: 'Source', url: 'https://github.com/choudharyjayesh668/voltdex', primary: true },
     ],
   },
   {
     id: 'j-drive',
     kind: 'j-drive',
-    label: 'Full-stack file manager',
+    label: 'File manager',
     title: 'J-Drive',
-    tagline: 'Find a file without scrolling through months of Telegram messages.',
+    tagline: 'Folder UI over a user’s own Telegram channel.',
     summary:
-      'I built a folder view over a user’s own Telegram channel. Users can upload several files, track progress, preview documents and download them. Telegram stores the files. MongoDB stores account data and file metadata.',
+      'Multi-file uploads, progress tracking, previews, and downloads. Telegram stores files; MongoDB stores metadata.',
     technicalChoice:
-      'A compound index and cursor-based pagination fetch ten file records at a time as the user scrolls.',
+      'Compound index with cursor pagination fetches 10 records per scroll page.',
     details: [
-      'Authenticated with JWT cookies over Express and Mongoose.',
-      'Multiple-file uploads with progress tracking, previews, downloads and folder organisation.',
+      'JWT cookie auth over Express and Mongoose.',
+      'Folder management, previews, downloads, and uploads.',
     ],
     stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT cookies', 'Telegram Bot API'],
     links: [
-      { label: 'Open J-Drive', url: 'https://j-drive.vercel.app/', primary: true },
+      { label: 'Live', url: 'https://j-drive.vercel.app/', primary: true },
       { label: 'Source', url: 'https://github.com/choudharyjayesh668/J-Drive' },
     ],
   },
@@ -226,22 +206,19 @@ export const PROJECTS = [
     kind: 'speakfree',
     label: 'macOS dictation',
     title: 'SpeakFree',
-    tagline: 'Hold Fn, speak, then release to type at the cursor.',
+    tagline: 'Hold Fn, speak, release to type at the cursor.',
     summary:
-      'I built a menu bar app that transcribes speech with Gemini and inserts the result into the active text field. The recording overlay follows the active display without taking focus. If the app needs to paste text, it preserves the previous clipboard contents.',
+      'Menu bar dictation app powered by Gemini with a non-focus-stealing overlay.',
     technicalChoice:
-      'Captures microphone input only during active dictation and restores the prior clipboard buffer after fallback pasting.',
+      'Captures audio only while active and restores the prior clipboard after fallback paste.',
     details: [
-      'Uses macOS Accessibility APIs for cursor insertion and Keychain for API key storage.',
-      'Transcription runs through the Gemini cloud service.',
+      'macOS Accessibility APIs for insertion; Keychain for API keys.',
+      'Cloud transcription via Gemini API.',
     ],
     extraLinks: [
-      {
-        label: 'Companion website repository',
-        url: 'https://github.com/choudharyjayesh668/speakfree-website',
-      },
+      { label: 'Website repo', url: 'https://github.com/choudharyjayesh668/speakfree-website' },
     ],
-    stack: ['Swift', 'macOS Accessibility APIs', 'Gemini API', 'Keychain'],
+    stack: ['Swift', 'Accessibility APIs', 'Gemini API', 'Keychain'],
     links: [
       { label: 'Website', url: 'https://speakfree-website.vercel.app/', primary: true },
       { label: 'Source', url: 'https://github.com/choudharyjayesh668/speakfree' },
@@ -250,51 +227,40 @@ export const PROJECTS = [
   {
     id: 'monsoon-twin',
     kind: 'monsoon-twin',
-    label: 'Team project · Yugaantar DevForge',
+    label: 'Hackathon model',
     title: 'Monsoon Twin',
-    tagline: 'What changes if the Bay of Bengal starts 3°C warmer?',
+    tagline: 'India weather simulation comparing baseline vs +3°C Bay of Bengal.',
     summary:
-      'Our team built a weather model for India that compares a baseline forecast with a modified starting condition. It uses three days of weather on a 32 × 36 grid to simulate up to 14 days and visualises changes on a map.',
+      '32 × 36 grid using three days of weather to forecast up to 14 days with flood-risk mapping.',
     technicalChoice:
-      'Evaluates a baseline trajectory alongside a perturbed initial grid state across six meteorological variables and renders the delta.',
-    note:
-      'Hackathon model. The project README reports 0.09–0.14 seconds for a ten-day inference request on a laptop CPU.',
+      'Runs baseline and perturbed initial states across six meteorological variables and visualises deltas.',
+    note: 'Hackathon model. README reports 0.09–0.14 s for 10-day inference on a laptop CPU.',
     details: [
-      'Built for Track 2: Multiverse of Monsoon at Yugaantar DevForge.',
-      'Includes flood-risk visualisation over India via Leaflet.',
+      'Yugaantar DevForge Track 2: Multiverse of Monsoon.',
+      'Flood-risk visualisation over India with Leaflet.',
     ],
     extraLinks: [
-      {
-        label: 'CI workflow PR (#4)',
-        url: 'https://github.com/choudharyjayesh668/monsoon-twin/pull/4',
-      },
+      { label: 'CI PR (#4)', url: 'https://github.com/choudharyjayesh668/monsoon-twin/pull/4' },
     ],
     stack: ['Python', 'PyTorch', 'Apple MLX', 'NumPy', 'FastAPI', 'Leaflet'],
     links: [
-      {
-        label: 'Source & results',
-        url: 'https://github.com/choudharyjayesh668/monsoon-twin',
-        primary: true,
-      },
-      {
-        label: 'CI work (#4)',
-        url: 'https://github.com/choudharyjayesh668/monsoon-twin/pull/4',
-      },
+      { label: 'Source', url: 'https://github.com/choudharyjayesh668/monsoon-twin', primary: true },
+      { label: 'CI (#4)', url: 'https://github.com/choudharyjayesh668/monsoon-twin/pull/4' },
     ],
   },
   {
     id: 'jiludb',
     kind: 'jiludb',
-    label: 'Java document database',
+    label: 'Document database',
     title: 'JiluDB',
-    tagline: 'How does a document survive a restart?',
+    tagline: 'Small Java document database exploring disk persistence.',
     summary:
-      'I wrote a small document database in Java to understand storage engines. It groups records into collections, uses hash maps for in-memory operations and saves them to disk with a custom serializer. A parser reconstructs the data on startup.',
+      'Groups records into collections using in-memory hash maps, a custom serializer, and a startup parser.',
     technicalChoice:
-      'Separates the collection API layer from the in-memory HashMap store and custom disk serializer/parser.',
+      'Separates collection API from HashMap store and disk serializer/parser using pure Java NIO.',
     details: [
-      'Supports insert, find, update and delete operations.',
-      'Built using standard Java Collections, NIO and file I/O with no external database library.',
+      'Supports insert, find, update, and delete.',
+      'Zero external database libraries.',
     ],
     stack: ['Java', 'Collections', 'NIO', 'File I/O'],
     links: [
@@ -304,60 +270,30 @@ export const PROJECTS = [
 ]
 
 export const ARCHIVE_PROJECTS = [
-  {
-    title: 'URL Shortener',
-    url: 'https://github.com/choudharyjayesh668/url-shortner',
-    summary:
-      'Node.js, Express and MongoDB. Generates shortened links, redirects visitors and rate-limits requests.',
-  },
-  {
-    title: 'JWT Authentication Setup',
-    url: 'https://github.com/choudharyjayesh668/JWT-Authentication-Setup',
-    summary:
-      'Reusable Express 5 authentication API with MongoDB, Mongoose and an optional React demo.',
-  },
-  {
-    title: 'LogicVault',
-    url: 'https://github.com/choudharyjayesh668/LogicVault',
-    summary: 'Java problem-solving practice.',
-  },
-  {
-    title: 'Smart Task Management System',
-    url: 'https://github.com/choudharyjayesh668/Smart-Task-Management-System',
-    summary: 'Java console app for tracking tasks, priorities and status.',
-  },
-  {
-    title: 'Java Contact Manager',
-    url: 'https://github.com/choudharyjayesh668/Java-Contact-Manager',
-    summary: 'Java terminal app with contact search, sorting and editing.',
-  },
+  { title: 'URL Shortener', url: 'https://github.com/choudharyjayesh668/url-shortner', summary: 'Express & MongoDB shortener with rate limiting.' },
+  { title: 'JWT Authentication Setup', url: 'https://github.com/choudharyjayesh668/JWT-Authentication-Setup', summary: 'Reusable Express 5 auth API with MongoDB.' },
+  { title: 'LogicVault', url: 'https://github.com/choudharyjayesh668/LogicVault', summary: 'Java problem-solving practice.' },
+  { title: 'Smart Task Management', url: 'https://github.com/choudharyjayesh668/Smart-Task-Management-System', summary: 'Java console task tracker.' },
+  { title: 'Java Contact Manager', url: 'https://github.com/choudharyjayesh668/Java-Contact-Manager', summary: 'Java CLI contact search and sorting.' },
 ]
 
 export const CLIENT_WORK = [
-  {
-    name: 'BillNest',
-    summary: 'Billing, inventory and quotations app built with React and SQL.',
-  },
-  {
-    name: 'Lakshmi Industries',
-    summary: 'Product website built with React, Express and MongoDB.',
-  },
+  { name: 'BillNest', summary: 'React & SQL billing, inventory, and quotations.' },
+  { name: 'Lakshmi Industries', summary: 'React, Express & MongoDB product website.' },
 ]
 
 export const EXPERIENCE = [
   {
     role: 'Software Developer Intern',
     company: 'Glowish Technologies LLP',
-    period: 'February–August 2026',
-    summary:
-      'I built React interfaces and connected them to Java and Spring Boot REST APIs. I worked on PostgreSQL queries and database operations behind those features.',
+    period: 'Feb–Aug 2026',
+    summary: 'Built React UIs connected to Java/Spring Boot REST APIs and PostgreSQL queries.',
   },
   {
     role: 'Freelance Software Developer',
     company: 'Independent',
-    period: 'October 2025–January 2026',
-    summary:
-      'I built a React and SQL billing app that generates PDF invoices, receipts and quotations. The UPI QR code updates with the final bill amount so customers can scan and pay the correct total.',
+    period: 'Oct 2025–Jan 2026',
+    summary: 'Built a React & SQL billing app generating PDF invoices and amount-synced UPI QR codes.',
   },
 ]
 
@@ -366,7 +302,7 @@ export const EDUCATION = [
     degree: 'Master of Computer Applications',
     institution: 'PES University, Ring Road Campus, Bengaluru',
     period: '2026–2028 expected',
-    status: 'Currently pursuing',
+    status: 'Pursuing',
     current: true,
   },
   {
@@ -379,55 +315,18 @@ export const EDUCATION = [
 ]
 
 export const SKILL_GROUPS = [
-  {
-    group: 'Web',
-    items: 'JavaScript, TypeScript, React, React Router, HTML, CSS, Tailwind CSS, Vite',
-  },
-  {
-    group: 'Backend',
-    items: 'Java, Spring Boot, Node.js, Express, REST APIs',
-  },
-  {
-    group: 'Databases',
-    items: 'PostgreSQL, MongoDB, MySQL, SQLite',
-  },
-  {
-    group: 'Native apps',
-    items: 'Swift, SwiftUI, AppKit, Kotlin, Jetpack Compose, Room',
-  },
-  {
-    group: 'Systems and modelling',
-    items: 'C, C++, Python, NumPy, PyTorch, Apple MLX',
-  },
-  {
-    group: 'Testing and delivery',
-    items: 'Jest, Storybook, Playwright, Git, GitHub Actions, Docker, npm, Bun',
-  },
-  {
-    group: 'Currently learning',
-    items: 'Data structures and algorithms in C++, backend architecture and distributed systems',
-  },
+  { group: 'Web', items: 'JavaScript, TypeScript, React, React Router, HTML, CSS, Tailwind CSS, Vite' },
+  { group: 'Backend', items: 'Java, Spring Boot, Node.js, Express, REST APIs' },
+  { group: 'Databases', items: 'PostgreSQL, MongoDB, MySQL, SQLite' },
+  { group: 'Native apps', items: 'Swift, SwiftUI, AppKit, Kotlin, Jetpack Compose, Room' },
+  { group: 'Systems & modelling', items: 'C, C++, Python, NumPy, PyTorch, Apple MLX' },
+  { group: 'Testing & delivery', items: 'Jest, Storybook, Playwright, Git, GitHub Actions, Docker, npm, Bun' },
+  { group: 'Learning', items: 'DSA in C++, backend architecture, distributed systems' },
 ]
 
 export const SNAPSHOT_STATS = {
   date: SNAPSHOT_DATE,
-  githubAll: {
-    total: 21,
-    merged: 15,
-    open: 4,
-    closedUnmerged: 2,
-  },
-  githubExternal: {
-    total: 8,
-    merged: 3,
-    openForReview: 2,
-    draft: 1,
-    closedUnmerged: 2,
-  },
-  leetcode: {
-    total: 34,
-    easy: 23,
-    medium: 10,
-    hard: 1,
-  },
+  githubAll: { total: 21, merged: 15, open: 4, closedUnmerged: 2 },
+  githubExternal: { total: 8, merged: 3, openForReview: 2, draft: 1, closedUnmerged: 2 },
+  leetcode: { total: 34, easy: 23, medium: 10, hard: 1 },
 }

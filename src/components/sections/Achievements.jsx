@@ -1,96 +1,90 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
-import { ACHIEVEMENTS_CONFIG } from '@/lib/achievements'
-import StatusBadge from '@/components/shared/StatusBadge'
+import { ArrowRight } from 'lucide-react'
+import { EventMark } from '@/components/shared/BrandMarks'
+
+const ROWS = [
+  {
+    id: 'machzero-2026',
+    event: 'MachZero 2026',
+    achievement: '2nd place · ₹20,000 team prize',
+    role: 'Team lead, CHACHA',
+  },
+  {
+    id: 'zerohour-hackathon',
+    event: 'ZEROHOUR',
+    achievement: '2nd place · state-level',
+    role: 'Team lead',
+  },
+  {
+    id: 'yugaantar-devforge',
+    event: 'Yugaantar DevForge',
+    achievement: 'Top 8 of 130 teams',
+    role: 'Team member',
+  },
+  {
+    id: 'pixels-community',
+    event: 'PIXELS · PES University',
+    achievement: 'Photography club',
+    role: 'Member & video editor',
+  },
+]
 
 export default function Achievements() {
   return (
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="scroll-mt-20 border-b border-[var(--theme-border)] bg-[var(--theme-background)] py-16 md:py-24"
+      className="section-pad scroll-mt-[68px] border-b border-[var(--divider)] bg-[var(--page)]"
     >
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--secondary)]">
-          <span aria-hidden="true" className="section-rule" />
-          <span>Hackathons &amp; community</span>
-        </p>
-        <h2
-          id="achievements-heading"
-          className="mt-2 font-heading text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-tight text-[var(--theme-text)]"
-        >
-          Teams, events and clubs
+      <div className="section-wrap">
+        <h2 id="achievements-heading" className="section-heading">
+          Hackathons &amp; community
         </h2>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {ACHIEVEMENTS_CONFIG.map((item) => (
-            <article
-              key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card)] p-6 transition-colors hover:border-[var(--theme-accent)]/60"
-            >
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-accent)]">
-                  {item.issuer}
-                </p>
-                <h3 className="mt-2 font-heading text-2xl font-semibold text-[var(--theme-text)] md:text-3xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-[var(--theme-muted)] md:text-[15px]">
-                  {item.description}
-                </p>
+        <div className="mt-6 overflow-hidden rounded-[14px] border border-[var(--divider)] bg-[var(--surface-primary)]">
+          <div
+            aria-hidden="true"
+            className="hidden grid-cols-[1.2fr_1.15fr_0.9fr_auto] gap-4 border-b border-[var(--divider)] bg-[var(--surface-secondary)] px-5 py-2.5 font-mono text-[12px] text-[var(--muted-ink)] md:grid"
+          >
+            <span>Event</span>
+            <span>Achievement</span>
+            <span>Role</span>
+            <span>Details</span>
+          </div>
 
-                {item.teamContributions && (
-                  <div className="mt-4 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface)] p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--theme-muted)]">
-                      Team contributions · excluded from personal PR totals
-                    </p>
-                    <ul className="mt-2.5 space-y-2.5">
-                      {item.teamContributions.map((contrib) => (
-                        <li key={contrib.url} className="space-y-1">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <a
-                              href={contrib.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--theme-accent)] hover:underline"
-                            >
-                              {contrib.label}
-                              <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-                            </a>
-                            <StatusBadge status={contrib.status} />
-                          </div>
-                          <p className="text-xs leading-5 text-[var(--theme-muted)]">
-                            {contrib.summary}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--theme-border)] pt-4 font-mono text-xs">
-                {item.links.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-9 items-center gap-1 text-[var(--theme-text)] underline decoration-[var(--theme-border)] underline-offset-4 transition-colors hover:text-[var(--theme-accent)] hover:decoration-[var(--theme-accent)]"
-                  >
-                    {link.label}
-                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </a>
-                ))}
+          <ul className="divide-y divide-[var(--divider)]">
+            {ROWS.map((row) => (
+              <li key={row.id}>
                 <Link
-                  to={`/certificate/${item.id}`}
-                  className="ml-auto inline-flex min-h-9 items-center text-[var(--theme-accent)] hover:underline"
+                  to={`/certificate/${row.id}`}
+                  className="group grid gap-2 px-4 py-3.5 transition-colors hover:bg-[var(--surface-secondary)] md:grid-cols-[1.2fr_1.15fr_0.9fr_auto] md:items-center md:gap-4 md:px-5"
                 >
-                  Details →
+                  <span className="flex items-center gap-3">
+                    <EventMark id={row.id} />
+                    <span className="font-heading text-[22px] font-semibold leading-tight text-[var(--ink)] group-hover:text-[var(--accent)]">
+                      {row.event}
+                    </span>
+                  </span>
+
+                  <span className="pl-11 text-[15px] font-semibold text-[var(--ink)] md:pl-0">
+                    {row.achievement}
+                  </span>
+
+                  <span className="pl-11 font-sans text-[14px] text-[var(--secondary)] md:pl-0">
+                    {row.role}
+                  </span>
+
+                  <span className="inline-flex items-center gap-1 pl-11 font-sans text-[13px] font-medium text-[var(--link)] md:justify-self-end md:pl-0">
+                    <span>View</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                    />
+                  </span>
                 </Link>
-              </div>
-            </article>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

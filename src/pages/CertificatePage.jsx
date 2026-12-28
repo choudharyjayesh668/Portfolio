@@ -16,7 +16,7 @@ export default function CertificatePage() {
         </p>
         <Link
           to="/#achievements"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--theme-accent-fill)] px-5 py-2.5 font-mono text-xs font-medium text-[var(--theme-accent-ink)]"
+          className="tactile mt-6 inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[var(--action)] px-5 py-2.5 font-sans text-[14px] font-medium text-[var(--action-ink)]"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           Back to portfolio

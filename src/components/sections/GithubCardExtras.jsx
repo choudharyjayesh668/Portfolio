@@ -61,74 +61,52 @@ export function GithubPullRequestStats() {
   const all = result?.data?.all || SNAPSHOT_STATS.githubAll
   const external = result?.data?.external || SNAPSHOT_STATS.githubExternal
   const sourceLabel = result
-    ? `Live cache · ${formatDate(result.fetchedAt)}`
-    : `Snapshot as of ${SNAPSHOT_STATS.date}`
+    ? `Cached ${formatDate(result.fetchedAt)}`
+    : `Snapshot ${SNAPSHOT_STATS.date}`
 
   return (
-    <div className="mb-5 space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-2 gap-3">
         <a
           href={SITE.links.allPrs}
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-lg border border-[var(--divider)] bg-[var(--page)] p-3.5 transition-colors hover:border-[var(--control-border)]"
+          className="rounded-[10px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-3.5 py-3 transition-colors hover:border-[var(--control-border)]"
         >
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--secondary)]">
-              All public PRs authored
-            </span>
-            <span className="font-mono text-[11px] text-[var(--link)] group-hover:underline">
-              View ↗
-            </span>
-          </div>
-          <div className="mt-1.5 flex items-baseline gap-2.5">
-            <span className="font-heading text-3xl font-semibold tabular-nums text-[var(--ink)]">
-              {formatCount(all.total)}
-            </span>
-            <span className="font-mono text-[11px] text-[var(--secondary)]">
-              {formatCount(all.merged)} merged · {formatCount(all.open)} open · {formatCount(all.closedUnmerged)} closed
-            </span>
-          </div>
-          <p className="mt-1 text-[11px] text-[var(--secondary)]">Includes my own repositories.</p>
+          <p className="font-mono text-[12px] text-[var(--muted-ink)]">All PRs</p>
+          <p className="mt-1 font-sans text-[28px] font-semibold leading-none tracking-tight tabular-nums text-[var(--ink)]">
+            {formatCount(all.total)}
+          </p>
+          <p className="mt-1.5 font-mono text-[12px] text-[var(--secondary)]">
+            {formatCount(all.merged)} merged · {formatCount(all.open)} open
+          </p>
         </a>
 
         <a
           href={SITE.links.externalPrs}
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-lg border border-[var(--divider)] bg-[var(--page)] p-3.5 transition-colors hover:border-[var(--control-border)]"
+          className="rounded-[10px] border border-[var(--divider)] bg-[var(--surface-secondary)] px-3.5 py-3 transition-colors hover:border-[var(--control-border)]"
         >
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--secondary)]">
-              Outside my repositories
-            </span>
-            <span className="font-mono text-[11px] text-[var(--link)] group-hover:underline">
-              View ↗
-            </span>
-          </div>
-          <div className="mt-1.5 flex items-baseline gap-2.5">
-            <span className="font-heading text-3xl font-semibold tabular-nums text-[var(--ink)]">
-              {formatCount(external.total)}
-            </span>
-            <span className="font-mono text-[11px] text-[var(--secondary)]">
-              {formatCount(external.merged)} merged · {formatCount(external.openForReview)} open · {formatCount(external.draft)} draft
-            </span>
-          </div>
-          <p className="mt-1 text-[11px] text-[var(--secondary)]">
-            {formatCount(external.closedUnmerged)} closed without merge. Includes student collaboration.
+          <p className="font-mono text-[12px] text-[var(--muted-ink)]">External PRs</p>
+          <p className="mt-1 font-sans text-[28px] font-semibold leading-none tracking-tight tabular-nums text-[var(--ink)]">
+            {formatCount(external.total)}
+          </p>
+          <p className="mt-1.5 font-mono text-[12px] text-[var(--secondary)]">
+            {formatCount(external.merged)} merged · {formatCount(external.draft)} draft
           </p>
         </a>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[var(--theme-muted)]">
-        <span>{failed && !result ? `Showing snapshot as of ${SNAPSHOT_STATS.date} (API unavailable).` : sourceLabel}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] text-[var(--muted-ink)]">
+        <span>{failed && !result ? `Snapshot ${SNAPSHOT_STATS.date}` : sourceLabel}</span>
         {failed && (
           <button
             type="button"
             onClick={() => setRetry((current) => current + 1)}
-            className="text-[var(--theme-accent)] hover:underline"
+            className="text-[var(--link)] hover:underline"
           >
-            Retry live stats
+            Retry
           </button>
         )}
       </div>
