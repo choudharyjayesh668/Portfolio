@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { loadDefaultCodingActivity } from '../server/activityLoader';
+import { loadDefaultCodingActivity } from '../server/activityLoader.js';
 
 export default async function handler(_req: IncomingMessage, res: ServerResponse): Promise<void> {
   const payload = await loadDefaultCodingActivity();

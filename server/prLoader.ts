@@ -3,8 +3,8 @@ import type {
   PullRequestItem,
   PullRequestPayload,
   PullRequestStatus,
-} from '../src/types/portfolio';
-import { PR_SNAPSHOT_DATE, PR_SNAPSHOT_ITEMS } from '../src/data/prsSnapshot';
+} from '../src/types/portfolio.js';
+import { PR_SNAPSHOT_DATE, PR_SNAPSHOT_ITEMS } from '../src/data/prsSnapshot.js';
 
 export const PR_AUTHOR = 'choudharyjayesh668';
 export const PR_CACHE_TTL_MS = 15 * 60 * 1000;

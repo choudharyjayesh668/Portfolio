@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { loadDefaultPullRequests } from '../server/prLoader';
+import { loadDefaultPullRequests } from '../server/prLoader.js';
 
 export default async function handler(_req: IncomingMessage, res: ServerResponse): Promise<void> {
   const payload = await loadDefaultPullRequests();

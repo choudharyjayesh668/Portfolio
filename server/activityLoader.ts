@@ -3,8 +3,8 @@ import type {
   GitHubActivityData,
   HeatmapDay,
   LeetCodeActivityData,
-} from '../src/types/portfolio';
-import { ACTIVITY_SNAPSHOT } from '../src/data/activitySnapshot';
+} from '../src/types/portfolio.js';
+import { ACTIVITY_SNAPSHOT } from '../src/data/activitySnapshot.js';
 
 export const ACTIVITY_CACHE_TTL_MS = 15 * 60 * 1000;
 
