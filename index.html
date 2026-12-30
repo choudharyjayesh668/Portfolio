@@ -1,61 +1,41 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark" class="dark">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06141D" />
-    <title>Jayesh Choudhary — Software Developer</title>
+    <title>Jayesh Choudhary · Software developer in Bengaluru</title>
     <meta
       name="description"
-      content="MCA student at PES University building macOS tools, web apps and backend systems. Explore QuickQuit, VoltDex and my contributions to Adobe React Spectrum."
+      content="Jayesh Choudhary, software developer in Bengaluru building VoltDex for shop counters, QuickQuit for Macs, J-Drive, and open-source contributions to Adobe React Spectrum."
     />
-    <meta name="author" content="Jayesh Choudhary" />
-
-    <!-- Open Graph -->
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/fonts/hanken-grotesk/font.css" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Jayesh Choudhary — Software Developer" />
+    <meta property="og:title" content="Jayesh Choudhary · Software developer in Bengaluru" />
     <meta
       property="og:description"
-      content="MCA student at PES University building macOS tools, web apps and backend systems. Explore QuickQuit, VoltDex and my contributions to Adobe React Spectrum."
+      content="I build the tools I wish I had and improve the ones I use. Adobe React Spectrum, QuickQuit, J-Drive, VoltDex, ZEROHOUR, and Monsoon Twin."
     />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Jayesh Choudhary — Software Developer" />
+    <meta property="og:image" content="__OG_IMAGE_URL__" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jayesh Choudhary · Software developer in Bengaluru" />
     <meta
       name="twitter:description"
-      content="MCA student at PES University building macOS tools, web apps and backend systems. Explore QuickQuit, VoltDex and my contributions to Adobe React Spectrum."
+      content="I build the tools I wish I had and improve the ones I use."
     />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('portfolio-theme');
-          var theme = saved === 'light' || saved === 'dark'
-            ? saved
-            : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-              ? 'light'
-              : 'dark';
-          var root = document.documentElement;
-          root.setAttribute('data-theme', theme);
-          root.classList.toggle('dark', theme === 'dark');
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#06141D' : '#F8FAFC');
-        } catch (e) {}
-      })();
-    </script>
+    <meta name="twitter:image" content="__OG_IMAGE_URL__" />
+    __CANONICAL_TAG__
   </head>
-  <body class="font-sans bg-[var(--page)] text-[var(--ink)] antialiased selection:bg-[#4FB3DA]/25 selection:text-[var(--ink)]">
+  <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

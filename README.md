@@ -1,103 +1,43 @@
-# Personal Portfolio
+# Jayesh Choudhary — Portfolio (v2)
 
-This repository contains the source code for my personal developer portfolio, built to showcase my technical skills, projects, and journey as a software developer.
+Ten-panel poster portfolio built with React, TypeScript, Vite, self-hosted Hanken Grotesk variable font, scroll-linked variable weight and parallax depth, Three.js instanced 3D cube monogram, and live GitHub / LeetCode data endpoints.
 
-## About
-
-I am a developer focused on building practical web applications and improving my problem-solving skills through Data Structures and Algorithms. I enjoy developing full-stack applications, exploring backend technologies, and learning how to design scalable and maintainable software.
-
-My portfolio highlights my projects, technical expertise, and ongoing learning in software development.
-
-## Tech Stack
-
-- **Frontend:** React.js, JavaScript, TypeScript, HTML5, CSS3, Bootstrap, TailwindCSS
-- **Backend:** Node.js, Express.js, JAVA SpringBoot,
-- **Database:** MongoDB, MySQL, Redis, PostgresSQL
-- **Programming Language:** Java
-- **Tools:** Git, GitHub, VS Code, Docker, CI/CD
-- **Currently Learning:** AI Integration 
-
-## Featured Projects
-
-Some of my projects include:
-
-- **J-Drive:** A cloud storage application integrating Telegram for file storage, with authentication, file management, and pagination.
-- Visit: `https://j-drive.vercel.app/`
-- **URL Shortener:** A web application for shortening URLs using Node.js, Express.js, and MongoDB.
-- Visit: `https://url-shortner-seven-blush-49.vercel.app/`
-- **JILU-DB** A lightweight document-oriented database built from scratch in Java.
-- Visit: `https://github.com/choudharyjayesh668/JiluDB`
-- 
-- Freelance Work: 
-- **BillNest:** A business management application for generating bills and quotations, managing inventory, and tracking finances.
-- **Lakshmi Industries:** A product-focused website built using React, Node.js, Express, and MongoDB.
-
-Visit my portfolio to explore my projects and learn more about my work. `https://portfolio-rho-hazel-aip764oal1.vercel.app/`
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/choudharyjayesh668/Portfolio
-cd Portfolio
-```
-
-Replace `https://github.com/choudharyjayesh668/Portfolio` with your GitHub repository URL.
-
-### Install Dependencies
+## Local development
 
 ```bash
 npm install
-```
-
-### Run the Development Server
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to view the portfolio.
+No API keys are required to view the full portfolio locally. During `npm run dev`, Vite serves `/api/prs` and `/api/activity` using the shared loaders in `server/`.
 
-## Project Structure
+## Scripts
 
-```text
-Portfolio/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── pages/
-│   ├── App.jsx
-│   └── main.jsx
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
+- `npm run dev` — Local Vite dev server with live `/api/prs` and `/api/activity` endpoints
+- `npm run typecheck` — TypeScript check (`tsc -b --noEmit`)
+- `npm run lint` — ESLint check across TypeScript and React sources
+- `npm test` — Vitest unit and UI tests
+- `npm run build` — Typecheck and production build in `dist/`
+- `npm run preview` — Preview built assets locally
 
-The structure may vary depending on the current implementation or changes.
+## Editing content
 
-## Deployment
+- `src/data/portfolioContent.ts` — Opening copy, full-screen poster projects, additional projects, VoltDex architecture/Room schema, Adobe open-source entries, hackathons, experience, education, and footer links
+- `src/data/prsSnapshot.ts` — Dated, verified public GitHub PR fallback snapshot
+- `src/data/activitySnapshot.ts` — Dated, verified GitHub contributions and LeetCode submissions fallback snapshot
+- `src/styles/tokens.css` & `src/styles/global.css` — Colour (`#FFFFFF`, `#000000`, `#FF4D12`), typography, scroll timelines, and responsive layout tokens
+- `public/fonts/hanken-grotesk/` — Self-hosted Hanken Grotesk variable WOFF2 (`100–900`) and `OFL.txt`
+- `public/assets/` — Verified official icons and product imagery (`voltdex-logo.svg`, `voltdex-search.png`, `quickquit-icon.png`)
+- `public/Jayesh-Choudhary-Resume.pdf` — Published résumé PDF
 
-The portfolio has been deployed using platforms such as Vercel.
+## Data freshness and caching
 
-## Contact
+- **Pull requests (`server/prLoader.ts`, `api/prs.ts`)**: Fetches all public PRs authored by `choudharyjayesh668`, excludes Storybook and Checkstyle repos (and their forks) before totals or filtering, deduplicates by `repo#number`, handles pagination and date-window splitting, and caches server-side for **15 minutes**. Falls back to last good cached data or the dated verified snapshot on error without fabricating zero counts.
+- **Coding activity (`server/activityLoader.ts`, `api/activity.ts`)**: Fetches public GitHub contribution calendar counts and public LeetCode submission calendar + solved totals, aligns both calendars to the same date window, caches for **15 minutes**, and degrades cleanly to the dated snapshot or direct profile links.
 
-- **GitHub:** https://github.com/choudharyjayesh668
-- **Portfolio:** https://portfolio-rho-hazel-aip764oal1.vercel.app
-- **LinkedIn:** https://www.linkedin.com/in/jayesh-choudhary-8b7201360/
+## Optional environment variables
 
-## License
+See `.env.example`:
 
-This project is intended to showcase my personal work and development skills.
-
----
-
-Built with React and a passion for software development.
+- `GITHUB_TOKEN` (optional, server-side only) — Increases GitHub API rate limits for `/api/prs`. Never expose in `VITE_*` variables.
+- `SITE_ORIGIN` (optional, build-time) — Production origin (e.g., `https://jayesh-choudhary.vercel.app`) for canonical and absolute Open Graph URLs during `npm run build`.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FFFFFF" />
+  <text x="600" y="96" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="500">Jayesh Choudhary</text>
+  <text x="600" y="295" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="600" letter-spacing="-0.05em">I build the tools I wish I had</text>
+  <text x="582" y="388" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="600" letter-spacing="-0.05em">and improve the ones I use</text>
+  <rect x="1038" y="368" width="20" height="20" fill="#FF4D12" />
+  <rect x="572" y="510" width="56" height="56" fill="#000000" />
+  <path d="M600 526v24m0 0-8-8m8 8 8-8" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="square" />
+</svg>
