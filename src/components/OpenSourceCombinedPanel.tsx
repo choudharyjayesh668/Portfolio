@@ -106,6 +106,11 @@ export function OpenSourceCombinedPanel({
 
   const focusedPr = hoveredIndex !== null ? mergedPrs[hoveredIndex] ?? null : null;
   const totalMerged = payload.complete && payload.counts ? payload.counts.merged : null;
+  const mergedRepoCount = useMemo(
+    () => new Set(mergedPrs.map((pr) => pr.repo.toLowerCase())).size,
+    [mergedPrs]
+  );
+  const mergedScope = mergedRepoCount > 1 ? ` across ${mergedRepoCount} repositories` : '';
 
   const handleInternalClick = (event: MouseEvent<HTMLAnchorElement>, route: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -158,7 +163,8 @@ export function OpenSourceCombinedPanel({
 
         {totalMerged !== null && (
           <p className="os-merged-stat">
-            <span className="os-merged-count">{totalMerged}</span> merged pull requests
+            <span className="os-merged-count">{totalMerged}</span> merged pull requests total
+            {mergedScope}
           </p>
         )}
 
@@ -192,7 +198,8 @@ export function OpenSourceCombinedPanel({
             </>
           ) : totalMerged !== null ? (
             <span className="os-pr-readout-muted">
-              {totalMerged} merged pull requests — hover, tap or use arrow keys to inspect each square
+              {totalMerged} merged pull requests total{mergedScope} — hover, tap or use arrow keys
+              to inspect each square
             </span>
           ) : (
             <span className="os-pr-readout-muted">

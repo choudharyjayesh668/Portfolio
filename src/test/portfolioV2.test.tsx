@@ -49,11 +49,13 @@ describe('Portfolio v2 — reordered homepage, combined Open source, and detail 
     expect(posterTitles).toEqual(['QuickQuit', 'J-Drive', 'VoltDex', 'ZEROHOUR', 'Monsoon Twin']);
 
     // Combined Open source section has full Adobe React Spectrum title + exact merged PR count + 22 interactive squares
-    const expectedMerged = PR_SNAPSHOT_ITEMS.filter((pr) => pr.status === 'merged').length;
+    const mergedSnapshotPrs = PR_SNAPSHOT_ITEMS.filter((pr) => pr.status === 'merged');
+    const expectedMerged = mergedSnapshotPrs.length;
+    const expectedRepos = new Set(mergedSnapshotPrs.map((pr) => pr.repo.toLowerCase())).size;
     const osSection = container.querySelector('#open-source') as HTMLElement;
     expect(within(osSection).getByRole('heading', { name: /Adobe React Spectrum/i })).toBeInTheDocument();
     expect(osSection.querySelector('.os-merged-stat')).toHaveTextContent(
-      `${expectedMerged} merged pull requests`
+      `${expectedMerged} merged pull requests total across ${expectedRepos} repositories`
     );
     const gridCells = within(osSection).getAllByRole('gridcell');
     expect(gridCells).toHaveLength(expectedMerged);
