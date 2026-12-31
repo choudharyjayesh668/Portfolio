@@ -62,10 +62,9 @@ export function OpeningPanel() {
   const line2 = PROFILE.openingLine2;
 
   return (
-    <section id="opening" className="panel panel-white" aria-label="Introduction">
-      <p className="panel-label">{PROFILE.name}</p>
-
+    <section id="opening" className="panel panel-white opening-panel" aria-label="Introduction">
       <div className="opening-stage">
+        <p className="panel-label">{PROFILE.name}</p>
         <h1 className="opening-h1" aria-label={`${line1} ${line2}.`}>
           <AnimatedLine text={line1} startIndex={0} />
           <AnimatedLine text={line2} startIndex={line1.length + 1} rippleTailCount={6} withDot />

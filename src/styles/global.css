@@ -273,10 +273,18 @@ kbd,
 }
 
 /* 1. Opening panel */
+.opening-panel {
+  grid-template-rows: 1fr auto;
+}
+
 .opening-stage {
   align-self: center;
   width: 100%;
   max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.4vh, 24px);
   text-align: center;
 }
 
