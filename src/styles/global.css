@@ -277,6 +277,12 @@ kbd,
   grid-template-rows: 1fr auto;
 }
 
+.opening-panel .panel-label {
+  font-size: clamp(1.375rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
 .opening-stage {
   align-self: center;
   width: 100%;
