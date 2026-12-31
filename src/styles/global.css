@@ -587,6 +587,8 @@ kbd,
 /* Crisp separation between adjacent black panels (Open source -> Activity) */
 .activity-panel {
   border-top: 1px solid #242424;
+  /* Lock grid track to viewport width so the scrollable heatmap never expands the panel on mobile */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .poster-sentence {
@@ -945,6 +947,7 @@ kbd,
 .activity-center {
   align-self: center;
   width: 100%;
+  min-width: 0;
   max-width: 1180px;
   display: flex;
   flex-direction: column;
@@ -954,6 +957,8 @@ kbd,
 }
 
 .activity-metric-wrap {
+  width: 100%;
+  max-width: 100%;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -980,14 +985,20 @@ kbd,
 
 .activity-meta {
   margin: 0;
+  max-width: 680px;
   font-size: 0.9375rem;
+  line-height: 1.45;
   color: #b5b5b5;
+  text-wrap: balance;
 }
 
 .activity-scroll {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   padding-bottom: 6px;
 }
 
@@ -1722,6 +1733,28 @@ kbd,
 
   .pr-table-row {
     grid-template-columns: 1fr;
+  }
+
+  .activity-center {
+    gap: 20px;
+    padding-block: 16px;
+  }
+
+  .activity-metric {
+    font-size: clamp(2rem, 9.5vw, 2.75rem);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .activity-meta {
+    font-size: 0.875rem;
+  }
+
+  .activity-footer-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
   }
 }
 
